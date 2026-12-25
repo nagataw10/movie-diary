@@ -2,6 +2,9 @@
 **/obj/
 **/data/
 .env
+.env.*
+!.env.example
+.vercel/
 *.db
 *.db-shm
 *.db-wal

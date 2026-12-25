@@ -1,6 +1,6 @@
 # Movie Diary
 
-Movie Diary is a standalone, static personal film diary. It does not require Supabase, a backend server, a TMDB account, or sign-in. Each person enters and manages their own films, watch history, ratings, notes, and playlists.
+Movie Diary is a personal film diary. Each person manages their own films, watch history, ratings, notes, and playlists. Manual entry works without TMDB. An optional Vercel Function provides TMDB search and form autofill.
 
 ## Data and backups
 
@@ -12,7 +12,18 @@ Movie Diary is a standalone, static personal film diary. It does not require Sup
 
 ## Run or publish
 
-Open `index.html` directly in a modern browser, or publish the static files with GitHub Pages. The site does not need a server or environment variables.
+Open `index.html` directly for manual entry. TMDB search requires the Vercel Function, so deploy to Vercel or run `vercel dev` locally.
+
+## Optional TMDB integration
+
+1. In your [TMDB account API settings](https://www.themoviedb.org/settings/api), copy **API Read Access Token** from the API section.
+2. In Vercel, open the project, then **Settings → Environment Variables**. Add `TMDB_READ_TOKEN` with the token as its value. Select Production and any Preview environments you use.
+3. Redeploy the project after adding the variable. Never commit the token or put it in `index.html` or browser JavaScript.
+4. Open **Add a film → Film Info → Find details with TMDB**, choose Movie or Series, search and select a result. Review the fields before saving. For people, open **Film People → Add person** and use the TMDB panel.
+
+For local development, put `TMDB_READ_TOKEN=your_token` in `.env.local` and run `vercel dev`. This file is ignored by Git. The app keeps your diary and personal ratings in browser storage as before.
+
+TMDB attribution appears in the About & Credits footer. TMDB offers the API for non-commercial use with attribution; review its terms for commercial use.
 
 ## Features
 

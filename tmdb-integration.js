@@ -1,0 +1,157 @@
+(function () {
+  'use strict';
+
+  function setField(form, name, value) {
+    const field = form.elements.namedItem(name);
+    if (!field || value === undefined || value === null) return;
+    field.value = String(value);
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    field.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function searchPanel(initialKind, getTitle, apply) {
+    const panel = document.createElement('details');
+    panel.className = 'tmdb-panel';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Find details with TMDB';
+    const controls = document.createElement('div');
+    controls.className = 'tmdb-controls';
+    const kind = document.createElement('select');
+    kind.className = 'field';
+    kind.setAttribute('aria-label', 'TMDB search type');
+    (initialKind === 'person' ? [['person', 'Person']] : [['movie', 'Movie'], ['tv', 'Series']]).forEach(([value, label]) => kind.add(new Option(label, value)));
+    kind.value = initialKind;
+    const query = document.createElement('input');
+    query.className = 'field';
+    query.placeholder = 'Search TMDB by name or title';
+    query.setAttribute('aria-label', 'TMDB search');
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'btn small'; button.textContent = 'Search';
+    const results = document.createElement('div');
+    results.className = 'tmdb-results'; results.setAttribute('aria-live', 'polite');
+    controls.append(kind, query, button);
+    panel.append(summary, controls, results);
+    panel.addEventListener('toggle', function () { if (panel.open && !query.value) query.value = getTitle(); });
+    query.addEventListener('keydown', function (event) { if (event.key === 'Enter') { event.preventDefault(); button.click(); } });
+    async function request(params) {
+      const response = await fetch('/api/tmdb?' + new URLSearchParams(params));
+      if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('TMDB requires the Vercel function. Open the deployed site or run vercel dev.');
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'TMDB request failed.');
+      return data;
+    }
+    button.onclick = async function () {
+      const term = query.value.trim();
+      if (!term) { query.focus(); return; }
+      const selectedKind = kind.value;
+      button.disabled = true; results.textContent = 'Searching…';
+      try {
+        const data = await request({ kind: selectedKind, query: term });
+        results.replaceChildren();
+        if (!data.results.length) { results.textContent = 'No results found.'; return; }
+        data.results.forEach(function (item) {
+          const result = document.createElement('button');
+          result.type = 'button'; result.className = 'tmdb-result';
+          if (item.image) { const img = document.createElement('img'); img.src = item.image; img.alt = ''; result.append(img); }
+          const label = document.createElement('span');
+          label.textContent = item.title + (item.date ? ' (' + item.date.slice(0, 4) + ')' : '') + (item.department ? ' · ' + item.department : '');
+          result.append(label);
+          result.onclick = async function () {
+            result.disabled = true;
+            try {
+              const details = await request({ kind: selectedKind, id: item.id });
+              if (apply(details.film || details.person, selectedKind)) {
+                results.textContent = 'Form filled. Review the details before saving.';
+                panel.open = false;
+              }
+            } catch (error) { results.textContent = error.message; }
+            finally { result.disabled = false; }
+          };
+          results.append(result);
+        });
+      } catch (error) { results.textContent = error.message; }
+      finally { button.disabled = false; }
+    };
+    return panel;
+  }
+
+  const openMovie = window.openMovie;
+  window.openMovie = function (id) {
+    openMovie(id);
+    const form = document.getElementById('movieForm');
+    const info = form && form.querySelector('[data-panel="info"]');
+    if (!info || info.querySelector('.tmdb-panel')) return;
+    const panel = searchPanel(form.elements.type.value === 'series' ? 'tv' : 'movie', function () { return form.elements.title.value; }, function (film, kind) {
+      if (!film || !form.isConnected) return false;
+      if (!confirm('Fill film details from TMDB? Existing film metadata and cast in this form will be replaced.')) return false;
+      setField(form, 'title', film.title);
+      setField(form, 'type', kind === 'tv' ? 'series' : 'movie');
+      setField(form, 'year', film.date.slice(0, 4));
+      setField(form, 'director', film.director);
+      setField(form, 'musicDirector', film.composer);
+      setField(form, 'runtime', film.runtime || '');
+      setField(form, 'episodeCount', film.episodeCount || '');
+      setField(form, 'episodeRuntime', film.episodeRuntime || '');
+      setField(form, 'synopsis', film.synopsis);
+      setField(form, 'posterUrl', film.poster);
+      setField(form, 'infoUrl', 'https://www.themoviedb.org/' + kind + '/' + film.id);
+      const backdrop = form.querySelector('.film-studio-backdrop-input');
+      if (backdrop && film.backdrop) { backdrop.value = film.backdrop; backdrop.dispatchEvent(new Event('input', { bubbles: true })); }
+      const genreNames = { 'Science Fiction': 'Sci-Fi', 'Action & Adventure': 'Adventure', 'War & Politics': 'War', 'Sci-Fi & Fantasy': 'Sci-Fi' };
+      const selected = new Set(film.genres.map(g => genreNames[g] || g));
+      form.querySelectorAll('input[name="genres"]').forEach(function (input) {
+        input.checked = selected.has(input.value); input.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      const studio = form.querySelector('#movieStudioInput');
+      if (studio) {
+        form.querySelectorAll('.movie-studio-chip button').forEach(b => b.click());
+        film.studios.forEach(function (name) { studio.value = name; studio.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); });
+      }
+      const castPanel = form.querySelector('[data-panel="cast"]');
+      const add = castPanel && Array.from(castPanel.querySelectorAll('button')).find(b => b.textContent.includes('Add cast member'));
+      if (add) {
+        castPanel.querySelectorAll('[data-remove]').forEach(b => b.click());
+        film.cast.forEach(function (credit) {
+          add.click();
+          const rows = castPanel.querySelectorAll('.cast-editor-row'), row = rows[rows.length - 1];
+          if (!row) return;
+          const actor = row.querySelector('[data-actor]'), character = row.querySelector('[data-character]');
+          if (actor) { actor.value = credit.name; actor.dispatchEvent(new Event('input', { bubbles: true })); }
+          if (character) { character.value = credit.character; character.dispatchEvent(new Event('input', { bubbles: true })); }
+        });
+        const setPhotos = function () {
+          castPanel.querySelectorAll('.cast-editor-row').forEach(function (row, index) {
+            const photo = row.querySelector('[data-face-url]');
+            if (photo && film.cast[index]) { photo.value = film.cast[index].photo || ''; photo.dispatchEvent(new Event('input', { bubbles: true })); }
+          });
+        };
+        setPhotos();
+        queueMicrotask(setPhotos);
+        form._getCastCredits = function () {
+          return Array.from(castPanel.querySelectorAll('.cast-editor-row')).map(function (row, index) {
+            const photo = row.querySelector('[data-face-url]');
+            return { name: row.querySelector('[data-actor]').value.trim(), character: row.querySelector('[data-character]').value.trim(), order: index + 1, photo: photo ? photo.value.trim() : '' };
+          }).filter(c => c.name);
+        };
+      }
+      return true;
+    });
+    info.prepend(panel);
+  };
+
+  const editPerson = window.editFilmPerson;
+  window.editFilmPerson = function (id) {
+    editPerson(id);
+    const form = document.getElementById('filmPersonStudioForm');
+    const fields = form && form.querySelector('.fp-studio-fields');
+    if (!fields || fields.querySelector('.tmdb-panel')) return;
+    fields.prepend(searchPanel('person', function () { return form.elements.name.value; }, function (person) {
+      if (!person || !form.isConnected || !confirm('Fill this profile from TMDB? Existing name, birthday, photo and profile may be replaced.')) return false;
+      ['name', 'birthday', 'photo'].forEach(name => setField(form, name, person[name]));
+      setField(form, 'bio', person.bio);
+      const role = Array.from(form.querySelectorAll('input[name="roles"]')).find(input => input.value.toLowerCase() === String(person.department).toLowerCase());
+      if (role) { role.checked = true; role.dispatchEvent(new Event('change', { bubbles: true })); }
+      return true;
+    }));
+  };
+})();

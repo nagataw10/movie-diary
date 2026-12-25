@@ -1,0 +1,49 @@
+.modal.export-studio-modal { width:min(1080px,96vw)!important; max-width:96vw!important; max-height:94vh; max-height:94dvh; padding:0!important; overflow:auto; border-radius:24px; }
+.export-studio { color:var(--text,#302922); background:var(--panel,#fffaf3); }
+.export-studio-head { display:flex; justify-content:space-between; align-items:flex-start; padding:20px 24px; border-bottom:1px solid var(--line,#ded0bb); gap:12px; }
+.export-kicker { color:var(--amber,#c65124); font-size:10px; font-weight:800; letter-spacing:.16em; }
+.export-studio-head h2 { margin:4px 0; font-size:clamp(23px,3vw,32px); letter-spacing:-.04em; }
+.export-studio-head p,.export-status { color:var(--muted,#706356); font-size:12px; margin:3px 0; }
+.export-close,.export-layout,.export-theme,.export-toggle,.export-name { color:var(--text,#302922); border:1px solid var(--line,#ded0bb); background:var(--panel,#fffaf3); }
+.export-close { border-radius:50%; width:34px; height:34px; flex:none; cursor:pointer; }
+.export-studio-grid { display:grid; grid-template-columns:260px minmax(0,1fr); min-height:0; }
+.export-controls { padding:19px; display:flex; flex-direction:column; gap:18px; border-right:1px solid var(--line,#ded0bb); }
+.export-control-group h3 { font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted,#706356); margin:0 0 9px; }
+.export-layouts { display:grid; gap:7px; }
+.export-layout { display:flex; align-items:center; text-align:left; gap:10px; padding:10px; border-radius:13px; cursor:pointer; }
+.export-layout-icon { font-size:19px; flex:none; }
+.export-layout strong,.export-layout small { display:block; }
+.export-layout strong { font-size:13px; }
+.export-layout small,.export-theme small { color:var(--muted,#706356); font-size:10px; line-height:1.4; }
+.export-layout[aria-pressed=true],.export-theme[aria-pressed=true] { border-color:#d65e31; box-shadow:inset 0 0 0 1px #d65e31; }
+.export-themes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.export-theme { padding:7px 4px; border-radius:11px; cursor:pointer; }
+.export-theme span { display:block; height:23px; border:1px solid; border-radius:6px; margin-bottom:4px; }
+.export-theme small { font-weight:700; }
+.export-toggle { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 10px; font-size:12px; border-radius:9px; margin-top:5px; cursor:pointer; }
+.export-toggle input { accent-color:#d65e31; }
+.export-name { width:100%; box-sizing:border-box; padding:10px 12px; border-radius:10px; font:inherit; font-size:13px; }
+.export-download { padding:11px 15px; border:0; border-radius:999px; background:#ce572b; color:white; font-weight:750; cursor:pointer; }
+.export-download:disabled { opacity:.55; cursor:wait; }
+.export-stage { padding:22px; background-color:var(--panel2,#f4efe6); background-image:radial-gradient(#90785425 1px,transparent 1px); background-size:18px 18px; display:flex; flex-direction:column; align-items:center; gap:12px; min-width:0; }
+.export-preview-label { align-self:stretch; color:var(--muted,#706356); font-size:11px; font-weight:700; }
+.export-canvas { display:block; width:100%; max-width:540px; height:auto; border-radius:20px; box-shadow:0 14px 35px #35271933; }
+.export-canvas[data-layout="story"] { width:auto; max-width:100%; max-height:65vh; max-height:65dvh; }
+.export-page-nav { display:flex; align-items:center; gap:12px; color:var(--muted,#706356); font-size:12px; }
+.export-page-nav[hidden] { display:none; }
+.export-page-nav button { border:1px solid var(--line,#ded0bb); background:var(--panel,#fffaf3); color:var(--text,#302922); border-radius:50%; width:32px; height:32px; cursor:pointer; }
+.export-page-nav button:disabled { opacity:.4; cursor:default; }
+@media(min-width:701px) {
+  .modal.export-studio-modal,.export-studio { display:flex; flex-direction:column; }
+  .modal.export-studio-modal { overflow:hidden; }
+  .export-studio { min-height:0; }
+  .export-studio-head { flex:none; }
+  .export-studio-grid { min-height:0; overflow:hidden; }
+  .export-controls,.export-stage { overflow-y:auto; }
+}
+@media(max-width:700px) {
+  .export-studio-grid { grid-template-columns:1fr; }
+  .export-controls { border-right:0; border-bottom:1px solid var(--line,#ded0bb); padding:15px; gap:14px; }
+  .export-stage { padding:14px; }
+  .export-studio-head { padding:15px; }
+}

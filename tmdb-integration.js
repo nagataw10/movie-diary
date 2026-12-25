@@ -9,11 +9,13 @@
     field.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
-  function searchPanel(initialKind, getTitle, apply) {
-    const panel = document.createElement('details');
+  function searchPanel(initialKind, getTitle, apply, inline = false) {
+    const panel = document.createElement(inline ? 'section' : 'details');
     panel.className = 'tmdb-panel';
-    const summary = document.createElement('summary');
-    summary.textContent = 'Find details with TMDB';
+    if (inline) panel.classList.add('tmdb-studio-search');
+    const summary = document.createElement(inline ? 'div' : 'summary');
+    summary.className = 'tmdb-search-heading';
+    summary.textContent = inline ? 'Search the TMDB catalog' : 'Find details with TMDB';
     const controls = document.createElement('div');
     controls.className = 'tmdb-controls';
     const kind = document.createElement('select');
@@ -31,7 +33,7 @@
     results.className = 'tmdb-results'; results.setAttribute('aria-live', 'polite');
     controls.append(kind, query, button);
     panel.append(summary, controls, results);
-    panel.addEventListener('toggle', function () { if (panel.open && !query.value) query.value = getTitle(); });
+    if (!inline) panel.addEventListener('toggle', function () { if (panel.open && !query.value) query.value = getTitle(); });
     query.addEventListener('keydown', function (event) { if (event.key === 'Enter') { event.preventDefault(); button.click(); } });
     async function request(params) {
       const response = await fetch('/api/tmdb?' + new URLSearchParams(params));
@@ -40,13 +42,16 @@
       if (!response.ok) throw new Error(data.error || 'TMDB request failed.');
       return data;
     }
+    let searchVersion = 0;
     button.onclick = async function () {
       const term = query.value.trim();
       if (!term) { query.focus(); return; }
       const selectedKind = kind.value;
+      const version = ++searchVersion;
       button.disabled = true; results.textContent = 'Searching…';
       try {
         const data = await request({ kind: selectedKind, query: term });
+        if (version !== searchVersion) return;
         results.replaceChildren();
         if (!data.results.length) { results.textContent = 'No results found.'; return; }
         data.results.forEach(function (item) {
@@ -62,16 +67,25 @@
               const details = await request({ kind: selectedKind, id: item.id });
               if (apply(details.film || details.person, selectedKind)) {
                 results.textContent = 'Form filled. Review the details before saving.';
-                panel.open = false;
+                if (!inline) panel.open = false;
               }
             } catch (error) { results.textContent = error.message; }
             finally { result.disabled = false; }
           };
           results.append(result);
         });
-      } catch (error) { results.textContent = error.message; }
-      finally { button.disabled = false; }
+      } catch (error) { if (version === searchVersion) results.textContent = error.message; }
+      finally { if (version === searchVersion) button.disabled = false; }
     };
+    if (inline) {
+      let timer;
+      function scheduleSearch() {
+        clearTimeout(timer); searchVersion++; button.disabled = false; results.replaceChildren();
+        if (query.value.trim().length >= 2) timer = setTimeout(function () { button.click(); }, 450);
+      }
+      query.addEventListener('input', scheduleSearch);
+      kind.addEventListener('change', scheduleSearch);
+    }
     return panel;
   }
 
@@ -135,8 +149,40 @@
         };
       }
       return true;
+    }, true);
+    const header = form.querySelector('.film-studio-top-copy');
+    const tabs = header && header.querySelector('.film-studio-tabs');
+    if (!header || !tabs) { info.prepend(panel); return; }
+    const modeBar = document.createElement('div');
+    modeBar.className = 'film-entry-mode';
+    const caption = document.createElement('span');
+    caption.className = 'film-entry-caption'; caption.textContent = 'Entry method';
+    const choices = document.createElement('div');
+    choices.className = 'film-entry-choices'; choices.setAttribute('role', 'group'); choices.setAttribute('aria-label', 'Entry method');
+    const buttons = {};
+    [['tmdb', '✨ Import from TMDB'], ['manual', '✍ Manual Entry']].forEach(function ([mode, label]) {
+      const button = document.createElement('button');
+      button.type = 'button'; button.textContent = label;
+      button.onclick = function () { selectMode(mode); };
+      buttons[mode] = button; choices.append(button);
     });
-    info.prepend(panel);
+    modeBar.append(caption, choices);
+    header.insertBefore(modeBar, tabs);
+    header.insertBefore(panel, tabs);
+    function selectMode(mode) {
+      modeBar.dataset.mode = mode;
+      panel.hidden = mode !== 'tmdb';
+      Object.keys(buttons).forEach(function (key) {
+        buttons[key].classList.toggle('selected', key === mode);
+        buttons[key].setAttribute('aria-pressed', String(key === mode));
+      });
+      if (mode === 'tmdb') {
+        if (form.elements.type.value === 'series') panel.querySelector('select').value = 'tv';
+        const query = panel.querySelector('input');
+        if (!query.value) query.value = form.elements.title.value;
+      }
+    }
+    selectMode(id ? 'manual' : 'tmdb');
   };
 
   const editPerson = window.editFilmPerson;

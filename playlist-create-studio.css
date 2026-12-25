@@ -1,0 +1,75 @@
+.modal.pc-modal {
+  width:min(1040px, 100%); max-height:94vh; max-height:94dvh; overflow:hidden;
+  border:1px solid var(--line); border-radius:26px; background:var(--panel); color:var(--text);
+}
+.pc-studio { display:flex; flex-direction:column; height:min(760px, 92vh); height:min(760px, 92dvh); min-height:0; }
+.pc-header, .pc-footer { display:flex; align-items:center; gap:13px; padding:17px 24px; background:var(--panel2); flex-shrink:0; }
+.pc-header { border-bottom:1px solid var(--line); }
+.pc-icon { display:grid; place-items:center; width:42px; height:42px; border:1px solid #e779454d; background:#e7794522; border-radius:15px; font-size:20px; flex-shrink:0; }
+.pc-heading { min-width:0; }
+.pc-heading .eyebrow, .pc-section-title { color:var(--amber); text-transform:uppercase; letter-spacing:.13em; font-size:10px; font-weight:800; }
+.pc-heading h2 { margin:2px 0; font-size:clamp(21px,3vw,28px); line-height:1.15; font-weight:800; }
+.pc-heading p { margin:3px 0 0; color:var(--muted); font-size:13px; }
+.pc-close { margin-left:auto; border-radius:50%; width:36px; height:36px; padding:0; flex-shrink:0; }
+.pc-split { display:grid; grid-template-columns:minmax(260px, 40%) minmax(0, 1fr); flex:1; min-height:0; }
+.pc-aside { padding:22px; background:var(--panel2); border-right:1px solid var(--line); overflow-y:auto; min-height:0; display:flex; flex-direction:column; gap:14px; }
+.pc-preview { padding:16px; border:1px solid #c9b99c88; border-radius:22px; color:#302820; box-shadow:0 12px 24px #00000012; }
+.pc-preview-dark { color:#f7f4ef; }
+.pc-art { height:130px; border-radius:15px; border:1px solid #887b6a35; background:#ffffff35; display:flex; align-items:center; justify-content:center; overflow:hidden; gap:5px; padding:8px; margin-bottom:13px; }
+.pc-art-empty { font-size:12px; opacity:.8; text-align:center; }
+.pc-art-tile, .pc-thumb { display:grid; place-items:center; overflow:hidden; border-radius:9px; background:#b59b792e; flex-shrink:0; }
+.pc-art-tile { height:100%; aspect-ratio:2/3; box-shadow:0 3px 9px #0003; }
+.pc-art-tile img, .pc-thumb img { width:100%; height:100%; object-fit:cover; }
+.pc-mood-pill { display:inline-block; background:#ffffff50; border:1px solid #96836b50; border-radius:20px; padding:3px 8px; font-size:10px; letter-spacing:.08em; font-weight:800; }
+.pc-preview-title { font-size:22px; line-height:1.2; margin:8px 0 4px; overflow-wrap:anywhere; }
+.pc-preview-desc { font-size:13px; line-height:1.45; margin:0; opacity:.8; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.pc-stats { margin-top:10px; padding-top:9px; border-top:1px solid #97866b55; font-size:12px; font-weight:700; }
+.pc-themes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.pc-theme { padding:5px; min-width:0; border:1px solid var(--line); border-radius:11px; background:var(--panel); color:var(--text); }
+.pc-theme[aria-pressed="true"] { border-color:var(--amber); box-shadow:0 0 0 1px var(--amber); }
+.pc-swatch { height:24px; display:block; border:1px solid #8884; border-radius:7px; }
+.pc-theme small { display:block; font-size:9px; margin-top:4px; line-height:1.2; }
+.pc-fields, .pc-fields label { display:grid; gap:7px; }
+.pc-fields { gap:13px; }
+.pc-fields label { font-size:12px; font-weight:700; color:var(--text); }
+.pc-fields label span { color:var(--amber); }
+.pc-fields textarea { resize:vertical; min-height:65px; }
+.pc-moods, .pc-chips { display:flex; gap:5px; flex-wrap:wrap; }
+.pc-chip { background:var(--panel); border:1px solid var(--line); color:var(--muted); border-radius:20px; padding:5px 9px; font-size:10px; font-weight:700; }
+.pc-picker { padding:22px; display:flex; flex-direction:column; gap:12px; min-width:0; min-height:0; overflow:hidden; }
+.pc-search { width:100%; }
+.pc-filter-row, .pc-quick, .pc-pages, .pc-footer, .pc-footer > div { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.pc-filter-row { justify-content:space-between; }
+.pc-tabs { display:flex; padding:3px; border:1px solid var(--line); border-radius:24px; background:var(--panel2); }
+.pc-tabs button, .pc-quick button { background:none; border:0; color:var(--muted); font-size:11px; font-weight:700; }
+.pc-tabs button { padding:6px 10px; border-radius:20px; }
+.pc-tabs button[aria-pressed="true"] { background:var(--text); color:var(--panel); }
+.pc-quick button { color:var(--amber); padding:3px; }
+.pc-quick button:disabled { opacity:.5; cursor:default; }
+.pc-chips { max-height:72px; overflow:auto; }
+.pc-chips[hidden], .pc-pages[hidden] { display:none; }
+.pc-list { display:grid; align-content:start; gap:8px; flex:1; min-height:0; overflow-y:auto; padding:2px; }
+.pc-film { display:flex; align-items:center; gap:11px; width:100%; padding:9px 11px; text-align:left; border:1px solid var(--line); background:var(--panel2); color:var(--text); border-radius:14px; }
+.pc-film[aria-pressed="true"] { border-color:var(--amber); }
+.pc-tick { display:grid; place-items:center; width:18px; height:18px; border:1px solid var(--muted); border-radius:6px; flex-shrink:0; font-size:12px; }
+.pc-film[aria-pressed="true"] .pc-tick { background:var(--amber); color:#252018; border-color:var(--amber); }
+.pc-thumb { width:38px; height:54px; font-size:12px; }
+.pc-film-copy { display:grid; gap:4px; min-width:0; flex:1; overflow-wrap:anywhere; }
+.pc-film-copy small, .pc-score, .pc-pages, .pc-summary, .pc-empty { color:var(--muted); font-size:12px; }
+.pc-score { white-space:nowrap; }
+.pc-pages { justify-content:space-between; }
+.pc-footer { justify-content:space-between; border-top:1px solid var(--line); }
+.pc-summary { font-weight:700; }
+@media(max-width:720px) {
+  .modal.pc-modal { border-radius:19px; }
+  .pc-studio { height:auto; max-height:92vh; max-height:92dvh; }
+  .pc-header, .pc-footer { padding:12px 14px; }
+  .pc-split { display:block; overflow-y:auto; }
+  .pc-aside { border-right:0; border-bottom:1px solid var(--line); overflow:visible; padding:15px; gap:10px; }
+  .pc-preview { padding:12px; }
+  .pc-art { height:85px; margin-bottom:8px; }
+  .pc-picker { padding:15px; overflow:visible; gap:10px; }
+  .pc-list { max-height:330px; min-height:80px; }
+  .pc-footer { gap:6px; }
+  .pc-heading p { font-size:11px; }
+}

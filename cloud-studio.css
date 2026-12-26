@@ -1,0 +1,17 @@
+.ca-panel { display:grid; gap:14px; }
+.ca-panel p { margin:0; line-height:1.5; }
+.ca-panel label { display:grid; gap:6px; font-size:13px; font-weight:700; color:var(--text); }
+.ca-panel .field { width:100%; }
+.ca-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.ca-status, .ca-message { color:var(--muted); font-size:13px; }
+.ca-email { font-weight:700; overflow-wrap:anywhere; }
+#ca-conflict:not(:empty) { display:grid; gap:10px; padding:12px; border:1px solid var(--amber); border-radius:14px; }
+.ca-navbar { white-space:nowrap; }
+@media(max-width:700px) {
+  .topactions .ca-navbar { padding:8px 9px; font-size:11px; }
+  .ca-panel .field { font-size:16px; }
+}
+@media(max-width:420px) {
+  .topactions .ca-navbar { width:34px; padding:7px!important; font-size:0!important; }
+  .topactions .ca-navbar::before { content:"☁"; font-size:17px; }
+}

@@ -1,0 +1,58 @@
+.mobile-cast-label { display:none; }
+/* The split editor also leaves a narrow cast column on small laptops. */
+@media (max-width:1150px) {
+  .film-studio-modal .film-studio-cast-row {
+    display:grid!important;
+    grid-template-columns:38px minmax(0,1fr)!important;
+    grid-template-rows:none!important;
+    grid-template-areas:
+      "avatar nameLabel"
+      "avatar actor"
+      "characterLabel characterLabel"
+      "character character"
+      "roleLabel roleLabel"
+      "role role"
+      "photoLabel photoLabel"
+      "photo photo"
+      "tools tools"!important;
+    gap:6px 9px!important;
+    padding:12px!important;
+    overflow:visible!important;
+    align-items:center!important;
+  }
+  .film-studio-modal .film-studio-cast-row > .cast-order { display:none!important; }
+  .film-studio-modal .film-studio-cast-row > .cast-row-avatar {
+    grid-area:avatar!important; align-self:center; margin:0!important;
+    width:38px; height:38px; overflow:hidden;
+  }
+  .film-studio-modal .film-studio-cast-row > .mobile-cast-label {
+    display:block; font-size:12px; font-weight:700; color:var(--muted);
+    line-height:1.3; margin-top:5px;
+  }
+  .film-studio-modal .film-studio-cast-row > [data-actor-label] { grid-area:nameLabel!important; align-self:end; margin-top:0!important; }
+  .film-studio-modal .film-studio-cast-row > [data-actor] { grid-area:actor!important; }
+  .film-studio-modal .film-studio-cast-row > [data-character-label] { grid-area:characterLabel!important; }
+  .film-studio-modal .film-studio-cast-row > [data-character] { grid-area:character!important; }
+  .film-studio-modal .film-studio-cast-row > [data-role-label] { grid-area:roleLabel!important; }
+  .film-studio-modal .film-studio-cast-row > [data-billing-role] { grid-area:role!important; }
+  .film-studio-modal .film-studio-cast-row > .cast-photo-label {
+    display:block!important; grid-area:photoLabel!important; position:static!important;
+    margin-top:5px; color:var(--muted); font-size:12px; font-weight:700;
+  }
+  .film-studio-modal .film-studio-cast-row > [data-face-url] { grid-area:photo!important; position:static!important; }
+  .film-studio-modal .film-studio-cast-row > .field {
+    width:100%!important; min-width:0!important; max-width:100%!important;
+    min-height:42px; padding:9px 11px!important; font-size:16px!important;
+    box-sizing:border-box;
+  }
+  .film-studio-modal .film-studio-cast-row .cast-row-tools {
+    grid-area:tools!important; display:flex!important; flex-direction:row!important;
+    flex-wrap:wrap!important; justify-content:flex-start!important; align-items:center!important;
+    width:100%!important; max-width:none!important; overflow:visible!important;
+    gap:6px!important; margin-top:5px;
+  }
+  .film-studio-modal .film-studio-cast-row .cast-row-tools .btn {
+    min-height:36px; min-width:36px; padding:7px 10px!important;
+    font-size:13px!important; line-height:1.2!important;
+  }
+}

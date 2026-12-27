@@ -12,17 +12,51 @@
   };
   const images = new Map();
   let lastName = '';
+  function imageUrls(movie) {
+    const path=typeof movie.poster_path==='string'&&/^[/][a-zA-Z0-9_-]+[.](jpg|jpeg|png|webp)$/i.test(movie.poster_path)?'https://image.tmdb.org/t/p/w500'+movie.poster_path:movie.poster_path;
+    const values=[movie.poster,movie.posterUrl,movie.posterURL,movie.imageUrl,path];
+    return [...new Set(values.filter(v=>typeof v==='string').map(v=>v.trim()).filter(Boolean).filter(v=>{
+      try { const u=new URL(v,location.href);return ['https:','http:','data:','blob:','file:'].includes(u.protocol) && v!=='undefined' && v!=='null'; }
+      catch {return false;}
+    }))];
+  }
+  function loadSource(src) {
+    return new Promise(resolve=>{
+      const img=new Image();let done=false;
+      const finish=value=>{if(done)return;done=true;clearTimeout(timer);img.onload=img.onerror=null;resolve(value)};
+      const timer=setTimeout(()=>{finish(null);img.src=''},9000);
+      img.crossOrigin='anonymous';
+      img.onload=()=>finish(img.naturalWidth?img:null);
+      img.onerror=()=>finish(null);
+      img.src=src;
+    });
+  }
   function loadImage(url) {
-    if (!url) return Promise.resolve(null);
-    if (!images.has(url)) images.set(url, new Promise(resolve => {
-      const img = new Image();
-      const timer = setTimeout(() => resolve(null), 8000);
-      img.crossOrigin = 'anonymous';
-      img.onload = () => { clearTimeout(timer); resolve(img); };
-      img.onerror = () => { clearTimeout(timer); resolve(null); };
-      img.src = url;
-    }));
-    return images.get(url);
+    if(!url)return Promise.resolve(null);
+    if(images.has(url))return images.get(url);
+    const task=(async()=>{
+      let parsed;try{parsed=new URL(url,location.href)}catch{return null}
+      const sources=[parsed.href];
+      if(location.protocol!=='file:'&&['https:','http:'].includes(parsed.protocol)&&parsed.origin!==location.origin){
+        const parts=parsed.pathname.split('/');
+        if(parsed.hostname==='image.tmdb.org' && parts.length===5 && parts[1]==='t' && parts[2]==='p' && ['w185','w342','w500','w780','original'].includes(parts[3]) && /^[a-zA-Z0-9_-]+[.](jpg|jpeg|png|webp)$/i.test(parts[4]))
+          sources.unshift('/api/poster?path='+encodeURIComponent(parsed.pathname));
+        else sources.push('/api/image-proxy?url='+encodeURIComponent(parsed.href));
+      }
+      for(const source of sources){const img=await loadSource(source);if(img)return img}
+      return null;
+    })();
+    images.set(url,task);task.then(img=>{if(!img)images.delete(url)});return task;
+  }
+  async function loadFilmImages(films) {
+    const result=new Array(films.length).fill(null);let next=0;
+    async function worker(){
+      while(next<films.length){
+        const i=next++;
+        for(const url of films[i].posterCandidates){const img=await loadImage(url);if(img){result[i]=img;break}}
+      }
+    }
+    await Promise.all(Array.from({length:Math.min(6,films.length)},worker));return result;
   }
   function rounded(c,x,y,w,h,r,fill,stroke) {
     c.beginPath();
@@ -67,7 +101,7 @@
     c.shadowColor='transparent'; c.shadowBlur=0; c.shadowOffsetY=0;
     c.save(); rounded(c,0,0,w,h,Math.min(8,w/7)); c.clip();
     if (img) {
-      const scale=Math.max(w/img.width,h/img.height), iw=img.width*scale, ih=img.height*scale;
+      const scale=Math.min(w/img.width,h/img.height), iw=img.width*scale, ih=img.height*scale;
       c.drawImage(img,(w-iw)/2,(h-ih)/2,iw,ih);
     } else {
       let hue=0; for (const ch of String(f.title)) hue=(hue*31+ch.charCodeAt(0))%360;
@@ -201,7 +235,7 @@
     const metrics=playlistMetrics(p);
     const films=metrics.movies.map(m=>{
       const log=db.logs.filter(l=>l.movieId===m.id&&Number(l.rating)>0).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
-      return {title:m.title,year:m.year,runtime:filmRuntime(m),rating:log?Number(log.rating).toFixed(1):'',poster:m.poster};
+      return {title:m.title,year:m.year,runtime:filmRuntime(m),rating:log?Number(log.rating).toFixed(1):'',posterCandidates:imageUrls(m)};
     });
     const state={layout:'collage',theme:'midnight',ratings:true,runtime:true,page:0};
     modal('<div class="export-studio"><header class="export-studio-head"><div><span class="export-kicker">✦ MOVIE DIARY</span><h2>Playlist Export Studio</h2><p>Design a shareable card for your collection.</p></div><button type="button" class="export-close" aria-label="Back to playlist">✕</button></header><div class="export-studio-grid"><aside class="export-controls"><div class="export-control-group"><h3>1. Layout template</h3><div class="export-layouts"></div></div><div class="export-control-group"><h3>2. Card theme</h3><div class="export-themes"></div></div><div class="export-control-group"><h3>3. Display details</h3><label class="export-toggle">★ Show ratings <input type="checkbox" data-option="ratings" checked></label><label class="export-toggle">◷ Show runtime <input type="checkbox" data-option="runtime" checked></label></div><div class="export-control-group"><h3>4. Curator name</h3><input class="export-name" maxlength="80" placeholder="Your name" aria-label="Curator name" required></div><button type="button" class="export-download">↥ Save preview (PNG)</button><p class="export-status" role="status"></p></aside><main class="export-stage"><div class="export-preview-label">Live preview</div><canvas class="export-canvas" aria-label="Playlist image preview"></canvas></main></div></div>');
@@ -249,10 +283,12 @@
     name.oninput=()=>{redraw();};
     studio.querySelector('.export-close').onclick=()=>showPlaylist(pid);
     download.disabled=true;
-    Promise.all(films.map(f=>loadImage(f.poster))).then(result=>{
+    loadFilmImages(films).then(result=>{
       imgs=result;ready=true;download.disabled=false;
-      const missing=films.filter((f,i)=>f.poster&&!imgs[i]).length;
-      status.textContent=missing?missing+' poster(s) could not be loaded for export. Initials are shown instead.':'';
+      const failed=films.filter((f,i)=>f.posterCandidates.length&&!imgs[i]);
+      const missing=failed.length, noPoster=films.filter(f=>!f.posterCandidates.length).length;
+      status.textContent=missing?'Could not load: '+failed.map(f=>f.title).join(', ')+'. Check their poster URLs.':(noPoster?noPoster+' film(s) have no poster URL. Initials are shown.':'All posters loaded.');
+      if(missing) { const retry=document.createElement('button'); retry.type='button'; retry.className='btn small'; retry.textContent='Retry images'; retry.onclick=()=>{ studio.querySelector('.export-close').click(); window.exportPlaylistImage(pid); }; status.append(' ',retry); }
       redraw();
     });
     download.onclick=()=>{

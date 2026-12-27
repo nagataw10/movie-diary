@@ -89,15 +89,9 @@
     return panel;
   }
 
-  const openMovie = window.openMovie;
-  window.openMovie = function (id) {
-    openMovie(id);
-    const form = document.getElementById('movieForm');
-    const info = form && form.querySelector('[data-panel="info"]');
-    if (!info || info.querySelector('.tmdb-panel')) return;
-    const panel = searchPanel(form.elements.type.value === 'series' ? 'tv' : 'movie', function () { return form.elements.title.value; }, function (film, kind) {
-      if (!film || !form.isConnected) return false;
-      if (!confirm('Fill film details from TMDB? Existing film metadata and cast in this form will be replaced.')) return false;
+  function fillMovieFromTmdb(form, film, kind) {
+    if (!film || !form?.isConnected) return false;
+      form._tmdbIdentity={id:film.id,kind};
       setField(form, 'title', film.title);
       setField(form, 'type', kind === 'tv' ? 'series' : 'movie');
       setField(form, 'year', film.date.slice(0, 4));
@@ -148,7 +142,19 @@
           }).filter(c => c.name);
         };
       }
-      return true;
+
+    return true;
+  }
+  const openMovie = window.openMovie;
+  window.openMovie = function (id) {
+    openMovie(id);
+    const form = document.getElementById('movieForm');
+    const info = form && form.querySelector('[data-panel="info"]');
+    if (!info || info.querySelector('.tmdb-panel')) return;
+    const panel = searchPanel(form.elements.type.value === 'series' ? 'tv' : 'movie', function () { return form.elements.title.value; }, function (film, kind) {
+      if (!film || !form.isConnected) return false;
+      if (!confirm('Fill film details from TMDB? Existing film metadata and cast in this form will be replaced.')) return false;
+      return fillMovieFromTmdb(form, film, kind);
     }, true);
     const header = form.querySelector('.film-studio-top-copy');
     const tabs = header && header.querySelector('.film-studio-tabs');
@@ -185,6 +191,20 @@
     selectMode(id ? 'manual' : 'tmdb');
   };
 
+  window.openMovieFromTmdb = async function (id, kind, trigger) {
+    if (!/^[1-9][0-9]{0,9}$/.test(String(id)) || !['movie','tv'].includes(kind)) throw Error('Invalid TMDB credit.');
+    const response = await fetch('/api/tmdb?' + new URLSearchParams({kind, id:String(id)}));
+    if (!response.headers.get('content-type')?.includes('application/json')) throw Error('TMDB requires the deployed site or vercel dev.');
+    const data = await response.json();
+    if (!response.ok || !data.film) throw Error(data.error || 'Could not load film details.');
+    if (trigger && !trigger.isConnected) return null;
+    window.openMovie();
+    const form = document.getElementById('movieForm');
+    if (!form) throw Error('Could not open the film form.');
+    form.querySelectorAll('.film-entry-choices button').forEach(button => { if (button.textContent.includes('Manual Entry')) button.click(); });
+    fillMovieFromTmdb(form, data.film, kind);
+    return form;
+  };
   const editPerson = window.editFilmPerson;
   window.editFilmPerson = function (id) {
     editPerson(id);
@@ -193,11 +213,30 @@
     if (!fields || fields.querySelector('.tmdb-panel')) return;
     fields.prepend(searchPanel('person', function () { return form.elements.name.value; }, function (person) {
       if (!person || !form.isConnected || !confirm('Fill this profile from TMDB? Existing name, birthday, photo and profile may be replaced.')) return false;
+      form._tmdbPerson={id:person.id,filmography:person.filmography||[]};
       ['name', 'birthday', 'photo'].forEach(name => setField(form, name, person[name]));
       setField(form, 'bio', person.bio);
       const role = Array.from(form.querySelectorAll('input[name="roles"]')).find(input => input.value.toLowerCase() === String(person.department).toLowerCase());
       if (role) { role.checked = true; role.dispatchEvent(new Event('change', { bubbles: true })); }
       return true;
     }));
+  };
+
+  const saveFilm=window.saveMovie;
+  window.saveMovie=async function (event) {
+    const form=event.currentTarget, identity=form._tmdbIdentity;
+    const title=form.elements.title.value.trim().toLowerCase(), year=String(form.elements.year.value||''), movieId=form.dataset.movieId;
+    await saveFilm(event);
+    if(!identity || form.isConnected) return;
+    const movie=db.movies.find(m=>movieId?m.id===movieId:String(m.title||'').trim().toLowerCase()===title && String(m.year||'')===year);
+    if(movie) { movie.tmdbId=identity.id; movie.tmdbKind=identity.kind; save(); }
+  };
+  const savePerson=window.saveFilmPerson;
+  window.saveFilmPerson=function (event,id) {
+    const form=event.currentTarget, personData=form._tmdbPerson, name=form.elements.name.value.trim().toLowerCase();
+    savePerson(event,id);
+    if(!personData || form.isConnected) return;
+    const person=db.people.find(p=>id?String(p.id)===String(id):String(p.name||'').trim().toLowerCase()===name);
+    if(person) { person.tmdbId=personData.id; person.tmdbFilmography=personData.filmography; save(); }
   };
 })();

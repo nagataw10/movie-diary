@@ -17,7 +17,7 @@ module.exports = async function handler(req, res) {
   }
   const url = new URL(`https://api.themoviedb.org/3/${id ? `${kind}/${id}` : `search/${kind}`}`);
   url.searchParams.set('language', 'en-US');
-  if (id && kind !== 'person') url.searchParams.set('append_to_response', 'credits');
+  if (id) url.searchParams.set('append_to_response', kind === 'person' ? 'combined_credits' : 'credits');
   if (!id) {
     url.searchParams.set('query', query.trim());
     url.searchParams.set('include_adult', 'false');
@@ -30,10 +30,24 @@ module.exports = async function handler(req, res) {
       id: x.id, title: x.title || x.name || '', date: x.release_date || x.first_air_date || '',
       image: image(x.poster_path || x.profile_path, 'w185'), department: x.known_for_department || ''
     })) });
-    if (kind === 'person') return res.status(200).json({ person: {
+    if (kind === 'person') {
+      const credits=new Map();
+      for(const credit of [...(data.combined_credits?.cast||[]),...(data.combined_credits?.crew||[])]) {
+        if(!credit.id || !['movie','tv'].includes(credit.media_type) || credit.adult) continue;
+        const key=credit.media_type+':'+credit.id;
+        const role=credit.character || credit.job || '';
+        if(credits.has(key)) {
+          const entry=credits.get(key);
+          if(role&&!entry.roles.includes(role)) entry.roles.push(role);
+        } else credits.set(key,{id:credit.id,kind:credit.media_type,title:credit.title||credit.name||'',
+          year:(credit.release_date||credit.first_air_date||'').slice(0,4),
+          poster:image(credit.poster_path,'w185'),roles:role?[role]:[]});
+      }
+      const filmography=[...credits.values()].filter(c=>c.title).sort((a,b)=>String(b.year).localeCompare(String(a.year))||a.title.localeCompare(b.title));
+      return res.status(200).json({ person: {
       id: data.id, name: data.name || '', birthday: data.birthday || '', bio: data.biography || '',
-      photo: image(data.profile_path, 'w500'), department: data.known_for_department || ''
-    } });
+      photo: image(data.profile_path, 'w500'), department: data.known_for_department || '', filmography
+    } }); }
     const crew = data.credits?.crew || [];
     return res.status(200).json({ film: {
       id: data.id, kind, title: data.title || data.name || '', date: data.release_date || data.first_air_date || '',

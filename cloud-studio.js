@@ -2,7 +2,7 @@
   'use strict';
   const MODE='movie-diary-storage-mode', GUEST='movie-diary-v1', CACHE='movie-diary-cloud-cache:';
   const originalSave=save, originalClear=clearWebsiteData;
-  let configured=false, active=null, timer=0, writing=false, pulling=false, serial=0, status='Guest', conflict=null;
+  let configured=false, active=null, timer=0, writing=false, pulling=false, serial=0, status='Guest', conflict=null, manualSync=false, lastSync=0;
   const valid=x=>x && Array.isArray(x.movies) && Array.isArray(x.logs) && Array.isArray(x.playlists);
   const clone=x=>JSON.parse(JSON.stringify(x));
   function normalizeArchive(x) {
@@ -39,7 +39,7 @@
       'Your archive syncs to your account. Export a JSON backup regularly.':
       'Your diary stays in this browser on this device. Export a backup regularly; use Import to restore it.';
     const line=document.getElementById('cloudStatusLine');
-    if (line) line.textContent=status;
+    if (line) line.textContent=status+(lastSync?' · Last checked '+new Date(lastSync).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'');
   }
   function setStatus(s) { status=s; updateBadge(); }
   function schedule() {
@@ -75,6 +75,7 @@
       owner.revision=Number(response.revision);
       owner.base=clone(snapshot); owner.attempt=null;
       owner.pending=serial!==version;
+      if(!owner.pending)lastSync=Date.now();
       cacheWrite(); setStatus(owner.pending?'Saving…':'Synced');
       return !owner.pending;
     } catch(error) {
@@ -131,6 +132,7 @@
     } else db=row?normalizeArchive(row.archive):fresh();
     localStorage.setItem(MODE,'cloud');
     cacheWrite(); serial++;
+    if(!conflict&&!active.pending)lastSync=Date.now();
     setStatus(conflict?'Conflict':active.pending?'Saving…':'Synced');
     render(); closeModal();
     if(active.pending && !conflict) schedule();
@@ -138,22 +140,52 @@
     if(offerImport && Object.values(guest).some(v=>Array.isArray(v)&&v.length)) offerGuestImport();
     else if(conflict) accountPanel();
   }
-  async function refreshFromCloud() {
-    if(!active || writing || pulling || conflict || document.hidden || document.querySelector('#overlay .modal')) return;
-    if(active.pending) { await flush(); return; }
+  async function refreshFromCloud(force=false) {
+    if(!active || writing || pulling || conflict || (!force&&(document.hidden || document.querySelector('#overlay .modal')))) return false;
+    if(active.pending) { await flush(); return false; }
     const owner=active, version=serial;
     pulling=true;
     try {
       const row=await remoteRow(owner.uid);
-      if(active!==owner || owner.pending || serial!==version || document.querySelector('#overlay .modal')) return;
+      if(active!==owner || owner.pending || serial!==version || (!force&&document.querySelector('#overlay .modal'))) return false;
       const revision=row?Number(row.revision):null;
       if(revision!==owner.revision && row && valid(row.archive)) {
         db=normalizeArchive(row.archive); owner.revision=revision; owner.base=clone(db); serial++;
-        cacheWrite(); setStatus('Synced'); render();
+        cacheWrite(); render();
       }
+      lastSync=Date.now();setStatus('Synced');return true;
     } catch(error) {
-      if(active===owner) setStatus(error.status===401?'Sign in again':'Offline');
+      if(active===owner) setStatus(error.status===401?'Sign in again':'Offline');return false;
     } finally { pulling=false; }
+  }
+  async function syncNow() {
+    if(!active || manualSync)return;
+    manualSync=true;
+    const owner=active,button=document.getElementById('ca-sync');
+    if(button){button.disabled=true;button.textContent='Syncing…'}
+    try {
+      if(conflict){accountPanel();return}
+      // A save may already be in flight when the user taps Sync.
+      const deadline=Date.now()+25000;
+      while(active===owner && Date.now()<deadline){
+        if(writing||pulling){await new Promise(r=>setTimeout(r,100));continue}
+        if(conflict){accountPanel();return}
+        if(owner.pending){
+          const saved=await flush();
+          if(!saved && !writing && !conflict && status!=='Saving…')break;
+          continue;
+        }
+        const loaded=await refreshFromCloud(true);
+        if(loaded&&!owner.pending){toast('Cloud archive is up to date');return}
+        if(!loaded&&!owner.pending)break;
+      }
+      if(conflict)accountPanel();
+      else toast(owner.pending?'Changes are still unsynced. Please retry.':'Could not refresh cloud archive. Please retry.');
+    } finally {
+      manualSync=false;
+      if(button?.isConnected){button.disabled=false;button.textContent='Sync now'}
+      updateBadge();
+    }
   }
   function mergeArchives(target,source) {
     const out=clone(target);
@@ -211,7 +243,7 @@
       '<div id="ca-conflict"></div><p class="cardmeta">JSON import replaces the active archive after confirmation. Export always uses the active archive.</p></div>');
     document.querySelector('.ca-email').textContent=active.username;
     document.querySelector('.ca-close').onclick=()=>closeModal();
-    document.getElementById('ca-sync').onclick=async()=>{if(conflict) return accountPanel(); if(!active.pending) return toast('Already synced'); await flush(); if(conflict) accountPanel();};
+    document.getElementById('ca-sync').onclick=syncNow;
     document.getElementById('ca-import-guest').onclick=offerGuestImport;
     document.getElementById('ca-export').onclick=()=>exportData();
     document.getElementById('ca-signout').onclick=signOut;
@@ -329,9 +361,9 @@
     }
   }
   window.addEventListener('online',()=>{if(active?.pending&&!conflict) schedule(); else refreshFromCloud();});
-  window.addEventListener('focus',refreshFromCloud);
+  window.addEventListener('focus',()=>refreshFromCloud());
   document.addEventListener('visibilitychange',()=>{if(!document.hidden) refreshFromCloud();});
-  setInterval(refreshFromCloud,300000);
+  setInterval(()=>refreshFromCloud(),30000);
   window.addEventListener('beforeunload',e=>{if(active?.pending){e.preventDefault();e.returnValue='';}});
   init();
 })();

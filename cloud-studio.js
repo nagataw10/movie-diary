@@ -2,7 +2,7 @@
   'use strict';
   const MODE='movie-diary-storage-mode', GUEST='movie-diary-v1', CACHE='movie-diary-cloud-cache:';
   const originalSave=save, originalClear=clearWebsiteData;
-  let configured=false, active=null, timer=0, writing=false, pulling=false, serial=0, status='Guest', conflict=null, manualSync=false, lastSync=0;
+  let configured=false, active=null, timer=0, writing=false, pulling=false, serial=0, status='Guest', conflict=null, manualSync=false, lastSync=0, syncIssue='';
   const valid=x=>x && Array.isArray(x.movies) && Array.isArray(x.logs) && Array.isArray(x.playlists);
   const clone=x=>JSON.parse(JSON.stringify(x));
   function normalizeArchive(x) {
@@ -39,9 +39,19 @@
       'Your archive syncs to your account. Export a JSON backup regularly.':
       'Your diary stays in this browser on this device. Export a backup regularly; use Import to restore it.';
     const line=document.getElementById('cloudStatusLine');
-    if (line) line.textContent=status+(lastSync?' · Last checked '+new Date(lastSync).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'');
+    if (line) line.textContent=status+(syncIssue?' · '+syncIssue:'')+(lastSync?' · Last checked '+new Date(lastSync).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'');
   }
-  function setStatus(s) { status=s; updateBadge(); }
+  function setStatus(s) { status=s; if(s==='Synced')syncIssue=''; updateBadge(); }
+  function reportSyncIssue(error, saving=false) {
+    syncIssue=error?.status===413?'Archive exceeds the cloud size limit (3 MB). Export a backup.':
+      error?.status===401?'Please sign in again.':
+      error?.status===403?'The server rejected this request.':
+      error?.status>=500?'Cloud storage is temporarily unavailable.':
+      error?.status?'Server response: '+error.status+'.':
+      error?.message==='Cloud service is unavailable.'?'The cloud endpoint returned an unexpected response.':
+      'Could not reach the cloud service. Check your connection and retry.';
+    setStatus(error?.status===401?'Sign in again':saving?'Offline / unsaved':'Offline');
+  }
   function schedule() {
     clearTimeout(timer);
     if(active && !conflict) timer=setTimeout(()=>flush(),800);
@@ -99,8 +109,8 @@
               return !owner.pending;
             }
             conflict=remote;setStatus('Conflict');
-          } catch { setStatus('Offline / unsaved'); }
-        } else setStatus(error.status===401?'Sign in again':'Offline / unsaved');
+          } catch(error) { reportSyncIssue(error,true); }
+        } else reportSyncIssue(error,true);
         cacheWrite();
       }
       return false;
@@ -155,7 +165,7 @@
       }
       lastSync=Date.now();setStatus('Synced');return true;
     } catch(error) {
-      if(active===owner) setStatus(error.status===401?'Sign in again':'Offline');return false;
+      if(active===owner) reportSyncIssue(error);return false;
     } finally { pulling=false; }
   }
   async function syncNow() {

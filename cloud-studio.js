@@ -46,7 +46,7 @@
     syncIssue=error?.status===413?'Archive exceeds the cloud size limit (3 MB). Export a backup.':
       error?.status===401?'Please sign in again.':
       error?.status===403?'The server rejected this request.':
-      error?.status>=500?'Cloud storage is temporarily unavailable.':
+      error?.status>=500?'Cloud storage is temporarily unavailable.'+(error.diagnostic?' ('+error.diagnostic+')':''):
       error?.status?'Server response: '+error.status+'.':
       error?.message==='Cloud service is unavailable.'?'The cloud endpoint returned an unexpected response.':
       'Could not reach the cloud service. Check your connection and retry.';
@@ -68,7 +68,7 @@
     });
     let result;
     try { result=await response.json(); } catch { throw Error('Cloud service is unavailable.'); }
-    if(!response.ok) { const error=Error(result.error||'Cloud request failed.'); error.code=result.code; error.status=response.status; throw error; }
+    if(!response.ok) { const error=Error(result.error||'Cloud request failed.'); error.code=result.code; error.status=response.status; error.diagnostic=result.diagnostic; throw error; }
     return result;
   }
   async function remoteRow(uid=active?.uid) {

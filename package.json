@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Personal movie diary with optional Vercel Blob cloud sync",
   "scripts": {
-    "test": "node --test tests/cloud-store.test.js tests/tmdb.test.js tests/image-proxy.test.js"
+    "test": "node --test tests/cloud-store.test.js tests/tmdb.test.js tests/image-proxy.test.js tests/archive-merge.test.js"
   },
   "repository": {
     "type": "git",
@@ -17,7 +17,8 @@
   },
   "homepage": "https://github.com/nagataw10/movie-diary#readme",
   "dependencies": {
-    "@vercel/blob": "^3.0.1"
+    "@vercel/blob": "^3.0.1",
+    "sweetalert2": "^11.26.40"
   },
   "private": true,
   "engines": {

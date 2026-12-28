@@ -19,7 +19,10 @@
   function cacheWrite() {
     if (!active) return;
     try {
-      localStorage.setItem(CACHE+active.uid,JSON.stringify({data:db,revision:active.revision,pending:active.pending}));
+      const record={data:db,revision:active.revision,pending:active.pending};
+      // Keep a merge base while there are unsynced edits, when browser storage permits.
+      try { localStorage.setItem(CACHE+active.uid,JSON.stringify({...record,base:active.pending?active.base:undefined,attempt:active.pending?active.attempt:undefined})); }
+      catch { localStorage.setItem(CACHE+active.uid,JSON.stringify(record)); }
     } catch { toast('Local recovery cache is full. Export a backup before closing this page.'); }
   }
   function updateBadge() {
@@ -65,19 +68,37 @@
     clearTimeout(timer);
     if (!active || !active.pending || conflict || writing) return false;
     const owner=active, version=serial, snapshot=clone(db), revision=owner.revision;
-    writing=true; setStatus('Saving…');
+    writing=true; owner.attempt=clone(snapshot); cacheWrite(); setStatus('Saving…');
     try {
       const response=await api('save',{userId:owner.uid,archive:snapshot,revision});
       if(active!==owner) return false;
       owner.revision=Number(response.revision);
+      owner.base=clone(snapshot); owner.attempt=null;
       owner.pending=serial!==version;
       cacheWrite(); setStatus(owner.pending?'Saving…':'Synced');
       return !owner.pending;
     } catch(error) {
       if(active===owner) {
         if(error.code==='conflict') {
-          try { conflict=await remoteRow()||{archive:fresh(),revision:null}; setStatus('Conflict'); }
-          catch { setStatus('Offline / unsaved'); }
+          try {
+            const remote=await remoteRow(owner.uid)||{archive:fresh(),revision:null};
+            if(active!==owner)return false;
+            const remoteData=normalizeArchive(remote.archive);
+            const merged=owner.attempt&&MovieArchiveMerge.equal(owner.attempt,remoteData)?db:MovieArchiveMerge.merge(owner.base,db,remoteData);
+            owner.attempt=null;
+            if(merged){
+              owner.revision=remote.revision===null?null:Number(remote.revision);
+              owner.base=clone(remoteData);
+              const changed=!MovieArchiveMerge.equal(db,merged);
+              db=normalizeArchive(merged);serial++;
+              owner.pending=!MovieArchiveMerge.equal(db,remoteData);
+              conflict=null;cacheWrite();setStatus(owner.pending?'Saving…':'Synced');
+              if(changed)render();
+              if(owner.pending)schedule();
+              return !owner.pending;
+            }
+            conflict=remote;setStatus('Conflict');
+          } catch { setStatus('Offline / unsaved'); }
         } else setStatus(error.status===401?'Sign in again':'Offline / unsaved');
         cacheWrite();
       }
@@ -94,12 +115,19 @@
     const row=await remoteRow(uid);
     if(row && !valid(row.archive)) throw Error('Cloud archive has an unsupported format.');
     const cached=cacheRead(uid), rev=row?Number(row.revision):null;
-    active={uid,username:user.username,revision:rev,pending:false};
+    active={uid,username:user.username,revision:rev,pending:false,base:clone(row?normalizeArchive(row.archive):fresh())};
     conflict=null;
     if(cached?.pending && valid(cached.data)) {
       db=normalizeArchive(cached.data); active.pending=true;
-      active.revision=cached.revision??null;
-      if(active.revision!==rev) conflict=row||{archive:fresh(),revision:null};
+      active.revision=cached.revision==null?null:Number(cached.revision);
+      active.base=cached.base?normalizeArchive(cached.base):(active.revision===rev?clone(active.base):null); active.attempt=cached.attempt||null;
+      if(active.revision!==rev){
+        const remote=row||{archive:fresh(),revision:null};
+        const remoteData=normalizeArchive(remote.archive);
+        const merged=MovieArchiveMerge.equal(db,remoteData)||(active.attempt&&MovieArchiveMerge.equal(active.attempt,remoteData))?db:MovieArchiveMerge.merge(active.base,db,remoteData);
+        if(merged){db=normalizeArchive(merged);active.revision=rev;active.base=clone(normalizeArchive(remote.archive));active.attempt=null;active.pending=!MovieArchiveMerge.equal(db,active.base);}
+        else conflict=remote;
+      }
     } else db=row?normalizeArchive(row.archive):fresh();
     localStorage.setItem(MODE,'cloud');
     cacheWrite(); serial++;
@@ -120,7 +148,7 @@
       if(active!==owner || owner.pending || serial!==version || document.querySelector('#overlay .modal')) return;
       const revision=row?Number(row.revision):null;
       if(revision!==owner.revision && row && valid(row.archive)) {
-        db=normalizeArchive(row.archive); owner.revision=revision; serial++;
+        db=normalizeArchive(row.archive); owner.revision=revision; owner.base=clone(db); serial++;
         cacheWrite(); setStatus('Synced'); render();
       }
     } catch(error) {
@@ -161,7 +189,7 @@
       await flush();
       if(writing) { toast('Saving is still in progress. Try again shortly.'); return; }
     }
-    if(active.pending && !confirm('Some changes are not synced. Export a backup first if needed. Sign out and discard this device’s unsynced cloud cache?')) return;
+    if(active.pending && !(await MovieDialogs.confirm('Some changes are not synced. Export a backup first if needed. Sign out and discard this device’s unsynced cloud cache?'))) return;
     if(writing) { toast('Saving is still in progress. Try again shortly.'); return; }
     const uid=active.uid;
     try { await api('logout',{userId:active.uid}); } catch(error) { if(error.status!==401) { toast(error.message); return; } }
@@ -169,9 +197,9 @@
     localStorage.removeItem(CACHE+uid); localStorage.setItem(MODE,'guest');
     db=readGuest(); setStatus('Guest'); closeModal(); render(); toast('Signed out. Guest archive restored.');
   }
-  clearWebsiteData=function () {
+  clearWebsiteData=async function () {
     if(!active) return originalClear();
-    if(!confirm('Clear this cloud archive? This removes its films, history, playlists, people and characters from your account. Export a backup first.')) return;
+    if(!(await MovieDialogs.confirm('Clear this cloud archive? This removes its films, history, playlists, people and characters from your account. Export a backup first.'))) return;
     db=fresh(); save(); closeModal(); render(); toast('Cloud archive cleared');
   };
   function accountPanel() {
@@ -191,19 +219,19 @@
       const box=document.getElementById('ca-conflict');
       box.innerHTML='<p>Another device changed this archive. Choose which version to keep.</p><div class="ca-actions"><button class="btn" id="ca-remote">Use cloud version</button><button class="btn" id="ca-local">Keep this device’s version</button></div>';
       document.getElementById('ca-remote').onclick=async()=>{
-        if(!confirm('Replace this device’s unsynced changes with the cloud version?')) return;
+        if(!(await MovieDialogs.confirm('Replace this device’s unsynced changes with the cloud version?'))) return;
         try {
           const row=await remoteRow(active.uid);
           if(row && !valid(row.archive)) throw Error('Unsupported archive');
           db=row?normalizeArchive(row.archive):fresh(); active.revision=row?Number(row.revision):null;
-          active.pending=false; conflict=null; cacheWrite(); setStatus('Synced'); closeModal(); render();
+          active.base=clone(db);active.pending=false; conflict=null; cacheWrite(); setStatus('Synced'); closeModal(); render();
         } catch(e) { toast(e.message||'Could not load cloud archive'); }
       };
       document.getElementById('ca-local').onclick=async()=>{
-        if(!confirm('Overwrite the cloud version with this device’s archive?')) return;
+        if(!(await MovieDialogs.confirm('Overwrite the cloud version with this device’s archive?'))) return;
         try {
           const row=await remoteRow(active.uid);
-          active.revision=row?Number(row.revision):null; conflict=null; active.pending=true;
+          active.revision=row?Number(row.revision):null; active.base=clone(row?normalizeArchive(row.archive):fresh()); conflict=null; active.pending=true;
           cacheWrite(); await flush(); accountPanel();
         } catch(e) { toast(e.message||'Could not sync'); }
       };

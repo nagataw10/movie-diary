@@ -57,6 +57,8 @@
           if(watched){details(m.id);return}
           if(m){window.openMovie(m.id);return}
           if(!c.id||!['movie','tv'].includes(c.kind)){toast('This credit has no TMDB details.');return}
+          if(!await MovieDialogs.addFilm(c.title))return;
+          if(!row.isConnected)return;
           const badge=row.querySelector('.md-watch-badge');row.disabled=true;badge.textContent='Loading…';
           try{await window.openMovieFromTmdb(c.id,c.kind,row)}
           catch(error){if(row.isConnected)toast(error.message||'Could not load film details. Please try again.')}

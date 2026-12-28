@@ -65,7 +65,7 @@
             result.disabled = true;
             try {
               const details = await request({ kind: selectedKind, id: item.id });
-              if (apply(details.film || details.person, selectedKind)) {
+              if (await apply(details.film || details.person, selectedKind)) {
                 results.textContent = 'Form filled. Review the details before saving.';
                 if (!inline) panel.open = false;
               }
@@ -151,9 +151,9 @@
     const form = document.getElementById('movieForm');
     const info = form && form.querySelector('[data-panel="info"]');
     if (!info || info.querySelector('.tmdb-panel')) return;
-    const panel = searchPanel(form.elements.type.value === 'series' ? 'tv' : 'movie', function () { return form.elements.title.value; }, function (film, kind) {
+    const panel = searchPanel(form.elements.type.value === 'series' ? 'tv' : 'movie', function () { return form.elements.title.value; }, async function (film, kind) {
       if (!film || !form.isConnected) return false;
-      if (!confirm('Fill film details from TMDB? Existing film metadata and cast in this form will be replaced.')) return false;
+      if (!(await MovieDialogs.confirm('Fill film details from TMDB? Existing film metadata and cast in this form will be replaced.'))) return false;
       return fillMovieFromTmdb(form, film, kind);
     }, true);
     const header = form.querySelector('.film-studio-top-copy');
@@ -211,8 +211,8 @@
     const form = document.getElementById('filmPersonStudioForm');
     const fields = form && form.querySelector('.fp-studio-fields');
     if (!fields || fields.querySelector('.tmdb-panel')) return;
-    fields.prepend(searchPanel('person', function () { return form.elements.name.value; }, function (person) {
-      if (!person || !form.isConnected || !confirm('Fill this profile from TMDB? Existing name, birthday, photo and profile may be replaced.')) return false;
+    fields.prepend(searchPanel('person', function () { return form.elements.name.value; }, async function (person) {
+      if (!person || !form.isConnected || !(await MovieDialogs.confirm('Fill this profile from TMDB? Existing name, birthday, photo and profile may be replaced.'))) return false;
       form._tmdbPerson={id:person.id,filmography:person.filmography||[]};
       ['name', 'birthday', 'photo'].forEach(name => setField(form, name, person[name]));
       setField(form, 'bio', person.bio);

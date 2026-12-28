@@ -39,7 +39,8 @@ test('accounts isolate archives and detect conflicting revisions',async()=>{
   const archive={movies:[{id:'m',title:'Arrival'}],logs:[],playlists:[]};
   const save={action:'save',userId:a.body.user.id,archive,revision:null};
   assert.equal((await request(handler,save,{cookie:a.cookie})).body.revision,1);
-  assert.equal((await request(handler,save,{cookie:a.cookie})).status,409);
+  assert.equal((await request(handler,save,{cookie:a.cookie})).body.revision,1);
+  assert.equal((await request(handler,{...save,archive:{...archive,movies:[]}}, {cookie:a.cookie})).status,409);
   assert.equal((await request(handler,{action:'load',userId:a.body.user.id},{cookie:b.cookie})).status,401);
   assert.equal((await request(handler,{action:'load',userId:b.body.user.id},{cookie:b.cookie})).body.row,null);
   assert.equal((await request(handler,{action:'load',userId:a.body.user.id},{cookie:a.cookie})).body.row.archive.movies[0].title,'Arrival');

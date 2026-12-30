@@ -352,7 +352,7 @@ function nav() {
   document.getElementById('nav').innerHTML = items
     .map(
       ([k, n]) =>
-        `<button class="navbtn ${page === k ? 'active' : ''}" onclick="go('${k}')">${n}<span class="count">${k === 'movies' ? db.movies.length : k === 'watchlist' ? db.movies.filter((m) => m.status === 'Want to Watch').length : k === 'favorites' ? db.movies.filter((m) => m.favorite).length : ''}</span></button>`,
+        `<button class="navbtn ${page === k ? 'active' : ''}" onclick="go('${k}')">${n}<span class="count">${k === 'movies' ? db.movies.length : k === 'watchlist' ? db.movies.filter((m) => ['Want to Watch', 'Upcoming'].includes(m.status)).length : k === 'favorites' ? db.movies.filter((m) => m.favorite).length : ''}</span></button>`,
     )
     .join('');
   document.getElementById('mobileNav').innerHTML = items
@@ -376,7 +376,7 @@ function go(p) {
 }
 function stats() {
   const watched = db.movies.filter((m) => m.status === 'Watched').length,
-    wl = db.movies.filter((m) => m.status === 'Want to Watch').length,
+    wl = db.movies.filter((m) => ['Want to Watch', 'Upcoming'].includes(m.status)).length,
     scored = db.logs.filter((l) => Number(l.rating) > 0),
     avg = scored.length ? scored.reduce((a, l) => a + Number(l.rating), 0) / scored.length : 0;
   const month = new Date().toISOString().slice(0, 7);

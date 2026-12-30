@@ -1,0 +1,396 @@
+/* Tujuan gaya: Palet warna dan dekorasi untuk tema terang. */
+/* COZY_DAYLIGHT_THEME_V1 */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root {
+  color-scheme: light;
+  --bg: #faf6ee;
+  --panel: #fffdf9;
+  --panel2: #f2e9d8;
+  --line: #e5d9c3;
+  --text: #2a241f;
+  --muted: #74685b;
+  --dim: #9b8e80;
+  --amber: #e06d3b;
+  --amber2: #c85a2b;
+  --red: #d9576d;
+  --radius: 20px;
+}
+html {
+  background: #faf6ee;
+}
+body {
+  background:
+    radial-gradient(circle at 8% 16%, #e7f0df80, transparent 26%),
+    radial-gradient(circle at 94% 22%, #eee3f780, transparent 24%),
+    radial-gradient(circle at 76% 88%, #f9e5d780, transparent 28%), #faf6ee;
+  color: #2a241f;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: #2a241f;
+}
+.topbar {
+  background: #fffdf9ef;
+  border-color: #e5d9c3;
+  box-shadow: 0 4px 18px #6c52320a;
+}
+.brandmark {
+  background: #e9f1e4;
+  border-color: #d4e0cd;
+  color: #2a7b76;
+}
+.brandname {
+  font-family: Fredoka, system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  color: #2a241f;
+}
+.brandtag {
+  color: #8f7d69;
+}
+.navlabel {
+  color: #9b8e80;
+}
+.navbtn {
+  color: #74685b;
+}
+.navbtn:hover {
+  background: #f2e9d8;
+  color: #2a241f;
+}
+.navbtn.active {
+  background: #fbe5d6;
+  color: #ba542f;
+}
+.count {
+  color: #9b8e80;
+}
+.btn {
+  background: #fffdf9;
+  border-color: #e5d9c3;
+  color: #3a312a;
+  box-shadow: 0 3px 10px #6c52320a;
+}
+.btn:hover {
+  border-color: #e3a783;
+  background: #fff8f0;
+}
+.btn.primary {
+  background: #e06d3b;
+  border-color: #e06d3b;
+  color: white;
+  box-shadow: 0 7px 18px #e06d3b35;
+}
+.btn.primary:hover {
+  background: #c85a2b;
+  border-color: #c85a2b;
+}
+.btn.ghost {
+  background: transparent;
+}
+.title,
+h1,
+h2,
+h3,
+.sectionhead h2,
+.playlist-card-heading h2,
+.curated-playlist-copy h2 {
+  font-family: Fredoka, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #2a241f;
+}
+.eyebrow {
+  color: #c85a2b;
+}
+.subtitle,
+.cardmeta {
+  color: #74685b;
+}
+.hero {
+  border-color: #e5d9c3;
+  background:
+    radial-gradient(ellipse at 88% 15%, #dcebd4 0, transparent 36%),
+    radial-gradient(ellipse at 10% 100%, #f8d9c8 0, transparent 43%),
+    linear-gradient(125deg, #fff8ec, #f3eadb 60%, #e7f0e4);
+  box-shadow: 0 14px 35px #6c523214;
+}
+.hero h2 {
+  font-family: Fredoka, system-ui, sans-serif;
+  color: #2a241f;
+}
+.hero p {
+  color: #74685b;
+}
+.hero-moods span {
+  background: #fffdf9;
+  border-color: #e5d9c3;
+  color: #74685b;
+}
+.stats .stat {
+  border-color: #e5d9c3;
+  background: #fffdf9;
+  box-shadow: 0 8px 22px #6c52320d;
+}
+.stats .stat:nth-child(1) {
+  background: linear-gradient(145deg, #fffdf9, #f9e7d9);
+}
+.stats .stat:nth-child(2) {
+  background: linear-gradient(145deg, #fffdf9, #e7f0e2);
+}
+.stats .stat:nth-child(3) {
+  background: linear-gradient(145deg, #fffdf9, #eee6f8);
+}
+.stats .stat:nth-child(4) {
+  background: linear-gradient(145deg, #fffdf9, #fff2c9);
+}
+.stats .stat:nth-child(5) {
+  background: linear-gradient(145deg, #fffdf9, #dff1ee);
+}
+.statlabel {
+  color: #74685b;
+}
+.statnote {
+  color: #9b8e80;
+}
+.statvalue.accent {
+  color: #c85a2b;
+}
+.grid {
+  gap: 18px;
+}
+.card {
+  padding: 7px;
+  border: 1px solid #e5d9c3;
+  border-radius: 18px;
+  background: #fffdf9;
+  box-shadow: 0 7px 18px #6c52320a;
+  transition:
+    transform 0.22s,
+    box-shadow 0.22s;
+}
+.card:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+  box-shadow: 0 14px 26px #6c52321a;
+}
+.poster {
+  border-color: #e5d9c3;
+  border-radius: 13px;
+  background: #f2e9d8;
+}
+.posterplaceholder {
+  color: #5a4a3b;
+  background: radial-gradient(ellipse, #fff3d4, #dfece0 74%);
+}
+.heart {
+  background: #fffdf9e8;
+  border-color: #e5d9c3;
+  color: #74685b;
+}
+.heart.on {
+  color: #d9576d;
+}
+.cardtitle {
+  color: #2a241f;
+}
+.rating {
+  color: #d78219;
+}
+.panel,
+.empty,
+.activity {
+  border-color: #e5d9c3;
+  background: #fffdf9;
+  box-shadow: 0 7px 20px #6c52320a;
+}
+.empty {
+  border-style: dashed;
+  color: #74685b;
+}
+.empty h3 {
+  color: #2a241f;
+}
+.emptyicon {
+  color: #e06d3b;
+}
+.activity {
+  border-width: 0 0 1px;
+  box-shadow: none;
+}
+.activitytitle {
+  color: #2a241f;
+}
+.activitymeta {
+  color: #74685b;
+}
+.activityrating {
+  color: #c85a2b;
+}
+.toolbar .field,
+.playlist-controls .field {
+  border-radius: 999px;
+}
+.field {
+  background: #fffdf9;
+  border-color: #e5d9c3;
+  border-radius: 13px;
+  color: #2a241f;
+  box-shadow: inset 0 1px 2px #6c523208;
+}
+.field::placeholder {
+  color: #aa9d8e;
+}
+.field:hover {
+  border-color: #cbb99e;
+}
+.field:focus {
+  border-color: #e06d3b;
+  box-shadow: 0 0 0 3px #e06d3b20;
+}
+.formfield label,
+.formhint {
+  color: #74685b;
+}
+select option {
+  background: #fffdf9;
+  color: #2a241f;
+}
+.checkline input,
+.genre-option input {
+  accent-color: #e06d3b;
+}
+.tag {
+  background: #e9f1e4;
+  border-color: #d3e1cc;
+  color: #2a7b76;
+}
+.movie-quote {
+  background: #fff6cc;
+  border-color: #e5cf7b;
+  box-shadow: 0 10px 28px #6c52321a;
+  color: #5a4a18;
+}
+.movie-quote-mark {
+  color: #e06d3b;
+}
+.movie-quote small {
+  color: #74685b;
+}
+.modalback {
+  background: #3e352d66;
+  backdrop-filter: blur(7px);
+}
+.modal {
+  background: #fffdf9;
+  border-color: #e5d9c3;
+  box-shadow: 0 25px 80px #4d3b2650;
+}
+.modalhead {
+  border-color: #e5d9c3;
+}
+.modalfoot {
+  border-color: #e5d9c3;
+}
+.playlist,
+.playlist-detail-film,
+.playlist-add-film,
+.calendar-session {
+  background: #fffdf9;
+  border-color: #e5d9c3;
+}
+.playlist:hover,
+.playlist-add-film:hover {
+  background: #fff7ee;
+  border-color: #e3a783;
+}
+.playlist-detail-hero {
+  background:
+    radial-gradient(ellipse at 8% 15%, #dcebd4, transparent 50%),
+    linear-gradient(120deg, #fff3e4, #e8f2e6) !important;
+  border-color: #e5d9c3;
+}
+.playlist-detail-body {
+  background: #fffdf9;
+}
+.playlist-detail-film-copy > b,
+.playlist-add-film-copy b {
+  color: #2a241f;
+}
+.playlist-detail-film-copy > span,
+.playlist-add-film-copy small {
+  color: #74685b;
+}
+.playlist-detail-tag,
+.playlist-average {
+  color: #c85a2b;
+}
+.calendar-filters {
+  background: #fffdf9;
+  border-color: #e5d9c3;
+}
+.calendar-date {
+  background: #fffdf9;
+  border-color: #e5d9c3;
+}
+.calendar-date:hover {
+  background: #f2e9d8;
+  border-color: #2a7b76;
+}
+.calendar-date.has {
+  border-color: #e06d3b;
+}
+.calendar-poster,
+.calendar-poster-more {
+  border-color: #fff;
+  background: #f2e9d8;
+  box-shadow: 0 2px 7px #6c523226;
+}
+.calendar-poster-initials {
+  background: linear-gradient(145deg, #fff3d4, #dfece0);
+  color: #2a7b76;
+}
+.calendar-poster-more {
+  background: #fbe5d6;
+  color: #ba542f;
+}
+.clip-card,
+.clip-heading,
+.stat,
+.playlist-shelf-card,
+.curated-playlist-card {
+  border-color: #e5d9c3;
+}
+.clip-card,
+.playlist-shelf-card {
+  background: #fffdf9;
+}
+.cast-bullet {
+  background: #e9f1e4;
+  border-color: #d3e1cc;
+  color: #2a7b76;
+}
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #faf6ee;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8cbb7;
+  border: 2px solid #faf6ee;
+  border-radius: 99px;
+}
+@media (max-width: 760px) {
+  .topbar {
+    background: #fffdf9f2;
+  }
+  .card {
+    padding: 5px;
+  }
+  .hero {
+    box-shadow: 0 9px 22px #6c52320f;
+  }
+}

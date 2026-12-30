@@ -1,0 +1,280 @@
+/* Tujuan gaya: Kerangka modal tambah film dan area pratinjau poster. */
+.film-studio-modal {
+  width: min(1050px, 96vw) !important;
+  max-height: 94dvh !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  border-radius: 27px !important;
+  background: var(--panel) !important;
+  border: 1px solid var(--line) !important;
+}
+.film-studio-form {
+  padding: 0 !important;
+  overflow: auto;
+  max-height: 94dvh;
+}
+.film-studio-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 21px 26px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(115deg, #f5ecdf, var(--panel) 62%);
+}
+.film-studio-top h2 {
+  margin: 0;
+  font:
+    700 23px Fredoka,
+    system-ui,
+    sans-serif;
+  color: var(--text);
+}
+.film-studio-top p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.film-studio-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 34%) minmax(0, 1fr);
+  min-height: 0;
+}
+.film-studio-aside {
+  padding: 23px;
+  background: var(--panel2);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.film-studio-aside-title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.film-studio-preview {
+  width: min(100%, 240px);
+  margin: 0 auto;
+  aspect-ratio: 2/3;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  border: 4px solid var(--panel);
+  background: radial-gradient(ellipse, #795334, #211a16 72%);
+  box-shadow: 0 17px 38px #22170f45;
+}
+.film-studio-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film-studio-preview-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 16px;
+  color: #fff3db;
+  background: linear-gradient(155deg, #493126, #171513);
+}
+.film-studio-preview-fallback strong {
+  font:
+    700 clamp(22px, 3vw, 34px) Fredoka,
+    system-ui,
+    sans-serif;
+  align-self: stretch;
+  margin: auto 0;
+  text-shadow: 0 3px 12px #0008;
+  overflow-wrap: anywhere;
+}
+.film-studio-preview-fallback small {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+.film-studio-quick {
+  display: grid;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 17px;
+}
+.film-studio-quick .formfield {
+  min-width: 0;
+}
+.film-studio-fields {
+  padding: 22px 25px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+.film-studio-fields > .formfield.full {
+  grid-column: 1/-1;
+}
+.film-studio-fields > .formfield {
+  min-width: 0;
+}
+.film-studio-fields .field {
+  width: 100%;
+}
+.film-studio-form .modalfoot {
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+.film-studio-cast-row {
+  grid-template-columns:
+    25px minmax(100px, 1fr) minmax(90px, 1fr) minmax(130px, 1.25fr)
+    auto !important;
+}
+.film-studio-cast-row .field {
+  min-width: 0;
+}
+.cast-face-chip {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e9d5bd;
+  color: #6b412d;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+.movie-detail-cast {
+  align-items: center;
+}
+.movie-detail-cast .cast-bullet {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 11px 7px 7px;
+}
+.cast-person-copy {
+  display: block;
+}
+.cast-person-copy small {
+  display: block;
+  margin-top: 3px;
+  opacity: 0.78;
+}
+.cast-face-wrap {
+  width: 46px;
+  height: 46px;
+  position: relative;
+  flex: none;
+}
+.cast-face-wrap .cast-face-chip {
+  position: absolute;
+  inset: 0;
+}
+.cast-face-wrap img {
+  z-index: 1;
+}
+.cast-face-wrap .cast-face-placeholder {
+  z-index: 0;
+}
+@media (max-width: 700px) {
+  .film-studio-modal {
+    width: 100vw !important;
+    max-width: none !important;
+    max-height: 95dvh !important;
+    border-radius: 23px 23px 0 0 !important;
+    margin-top: auto;
+  }
+  .film-studio-form {
+    max-height: 95dvh;
+  }
+  .film-studio-top {
+    padding: 15px 17px;
+  }
+  .film-studio-top h2 {
+    font-size: 20px;
+  }
+  .film-studio-layout {
+    grid-template-columns: 1fr;
+  }
+  .film-studio-aside {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 13px;
+    padding: 13px 15px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .film-studio-aside-title {
+    grid-column: 1/-1;
+  }
+  .film-studio-preview {
+    grid-row: span 2;
+    width: 108px;
+    border-radius: 13px;
+    border-width: 3px;
+  }
+  .film-studio-preview-fallback {
+    padding: 8px;
+  }
+  .film-studio-preview-fallback strong {
+    font-size: 18px;
+  }
+  .film-studio-preview-fallback small {
+    font-size: 7px;
+  }
+  .film-studio-quick {
+    padding: 9px;
+    gap: 8px;
+  }
+  .film-studio-quick .formfield label {
+    font-size: 10px;
+  }
+  .film-studio-quick .field {
+    padding: 8px;
+  }
+  .film-studio-fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    padding: 15px;
+  }
+  .film-studio-fields > .formfield.full {
+    grid-column: 1/-1;
+  }
+  .film-studio-form .modalfoot {
+    padding: 12px 15px;
+  }
+  .film-studio-cast-row {
+    grid-template-columns: 23px minmax(0, 1fr) auto !important;
+    gap: 5px !important;
+  }
+  .film-studio-cast-row > [data-actor],
+  .film-studio-cast-row > [data-character],
+  .film-studio-cast-row > [data-face-url] {
+    grid-column: 2;
+  }
+  .film-studio-cast-row > span:last-child {
+    grid-column: 3;
+    grid-row: 1/4;
+    align-self: center;
+    flex-direction: column;
+  }
+  .cast-face-chip,
+  .cast-face-wrap {
+    width: 40px;
+    height: 40px;
+  }
+}
+body[data-theme='dark'] .film-studio-top {
+  background: linear-gradient(115deg, #29221c, #1a1c23 65%);
+}
+body[data-theme='dark'] .film-studio-aside {
+  background: #20232c;
+}

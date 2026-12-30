@@ -1,0 +1,13 @@
+/* Tujuan gaya: Mengatur tampilan cadangan ketika klip tidak dapat diputar. */
+.clip-embed-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.clip-embed-fallback small {
+  color: var(--muted);
+  font-size: 11px;
+}

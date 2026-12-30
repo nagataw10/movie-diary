@@ -1,0 +1,39 @@
+/* Tujuan gaya: Membatasi tinggi catatan panjang agar dapat digulir. */
+.movie-detail-notes.movie-detail-scroll-note {
+  max-height: 230px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-right: 17px;
+}
+.movie-detail-notes.movie-detail-scroll-note::-webkit-scrollbar {
+  width: 8px;
+}
+.movie-detail-notes.movie-detail-scroll-note::-webkit-scrollbar-thumb {
+  background: #d8c8ad;
+  border-radius: 99px;
+}
+.movie-character-empty {
+  grid-column: 1/-1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  background: var(--panel2);
+  color: var(--muted);
+  text-align: center;
+}
+.movie-character-empty strong {
+  color: var(--text);
+}
+body[data-theme='dark'] .movie-character-empty {
+  background: #22242b;
+  border-color: #45414a;
+}
+@media (max-width: 680px) {
+  .movie-detail-notes.movie-detail-scroll-note {
+    max-height: 190px;
+  }
+}

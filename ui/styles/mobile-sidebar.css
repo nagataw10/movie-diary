@@ -1,0 +1,27 @@
+/* Tujuan gaya: Menyesuaikan sidebar pada layar kecil. */
+@media (max-width: 760px) {
+  body:not([data-theme='dark']) .sidebar#sidebarMenu {
+    background: #fffaf3;
+    border-color: #eadfce;
+    box-shadow: 16px 0 45px #4d39251f;
+  }
+  body:not([data-theme='dark']) #sidebarMenu .navlabel {
+    color: #9a8875;
+  }
+  body:not([data-theme='dark']) #sidebarMenu .navbtn {
+    color: #75695e;
+  }
+  body:not([data-theme='dark']) #sidebarMenu .navbtn:hover {
+    background: #f5ede2;
+    color: #322921;
+  }
+  body:not([data-theme='dark']) #sidebarMenu .navbtn.active {
+    background: #fde8d9;
+    color: #c94f2b;
+  }
+  body:not([data-theme='dark']) #sidebarMenu .notice {
+    background: #fff0e9;
+    border-color: #f2c7b8;
+    color: #865341;
+  }
+}

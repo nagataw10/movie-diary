@@ -1,0 +1,95 @@
+/* Tujuan gaya: Menempatkan kutipan mengambang dan tampilan panduan. */
+#movieQuoteDock {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  width: min(410px, calc(100vw - 36px));
+  z-index: 8;
+  pointer-events: none;
+}
+#movieQuoteDock .movie-quote {
+  position: static !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  pointer-events: none;
+}
+#overlay .modal:has(.howto-body) {
+  width: min(850px, 100%);
+}
+.howto-body {
+  max-height: 76vh;
+  overflow: auto;
+  padding: 20px;
+}
+.howto-intro {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 0 0 16px;
+}
+.howto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.howto-section {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--panel2);
+}
+.howto-section h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--text);
+}
+.howto-section p,
+.howto-section li {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.howto-section p {
+  margin: 0;
+}
+.howto-section ul {
+  margin: 7px 0 0;
+  padding-left: 18px;
+}
+.howto-section li + li {
+  margin-top: 5px;
+}
+.howto-tip {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+@media (max-width: 640px) {
+  #movieQuoteDock {
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: calc(100vw - 20px);
+  }
+  #overlay .modal:has(.howto-body) {
+    width: min(100%, 560px);
+  }
+  .howto-body {
+    max-height: 74vh;
+    padding: 15px;
+  }
+  .howto-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .howto-section {
+    padding: 13px;
+  }
+}

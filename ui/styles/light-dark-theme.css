@@ -1,0 +1,329 @@
+/* Tujuan gaya: Variabel warna dan penyesuaian untuk tema gelap maupun terang. */
+.theme-toggle {
+  min-width: 92px;
+  white-space: nowrap;
+}
+.theme-toggle:before {
+  content: '';
+  display: inline-block;
+  margin-right: 5px;
+}
+body[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111216;
+  --panel: #1a1c23;
+  --panel2: #20232c;
+  --line: #30333e;
+  --text: #f8fafc;
+  --muted: #a3a8b5;
+  --dim: #747987;
+  --amber: #fbbf24;
+  --amber2: #fcd34d;
+  --red: #fb7185;
+  background:
+    radial-gradient(circle at 8% 16%, #51643c24, transparent 26%),
+    radial-gradient(circle at 94% 22%, #57427824, transparent 24%),
+    radial-gradient(circle at 76% 88%, #854f3b20, transparent 28%), #111216;
+  color: #f8fafc;
+}
+html:has(body[data-theme='dark']) {
+  background: #111216;
+}
+body[data-theme='dark'] button,
+body[data-theme='dark'] input,
+body[data-theme='dark'] select,
+body[data-theme='dark'] textarea {
+  color: #f8fafc;
+}
+body[data-theme='dark'] .topbar {
+  background: #111216ed;
+  border-color: #30333e;
+  box-shadow: 0 4px 18px #0003;
+}
+body[data-theme='dark'] .brandmark {
+  background: #20232c;
+  border-color: #465044;
+  color: #a7c28a;
+}
+body[data-theme='dark'] .brandname,
+body[data-theme='dark'] .title,
+body[data-theme='dark'] h1,
+body[data-theme='dark'] h2,
+body[data-theme='dark'] h3,
+body[data-theme='dark'] .sectionhead h2,
+body[data-theme='dark'] .cardtitle {
+  color: #f8fafc;
+}
+body[data-theme='dark'] .brandtag,
+body[data-theme='dark'] .subtitle,
+body[data-theme='dark'] .cardmeta,
+body[data-theme='dark'] .navlabel,
+body[data-theme='dark'] .count {
+  color: #a3a8b5;
+}
+body[data-theme='dark'] .navbtn {
+  color: #a3a8b5;
+}
+body[data-theme='dark'] .navbtn:hover {
+  background: #20232c;
+  color: #fff;
+}
+body[data-theme='dark'] .navbtn.active {
+  background: #333027;
+  color: #fcd34d;
+}
+body[data-theme='dark'] .btn {
+  background: #20232c;
+  border-color: #383c47;
+  color: #f8fafc;
+  box-shadow: 0 4px 12px #0002;
+}
+body[data-theme='dark'] .btn:hover {
+  background: #292d36;
+  border-color: #65563a;
+}
+body[data-theme='dark'] .btn.primary {
+  background: #fbbf24;
+  border-color: #fbbf24;
+  color: #21190a;
+  box-shadow: 0 7px 18px #fbbf2430;
+}
+body[data-theme='dark'] .btn.primary:hover {
+  background: #fcd34d;
+}
+body[data-theme='dark'] .hero {
+  border-color: #51432d;
+  background:
+    radial-gradient(ellipse at 88% 15%, #6b542e60 0, transparent 36%),
+    radial-gradient(ellipse at 10% 100%, #78453c55 0, transparent 43%),
+    linear-gradient(125deg, #24211d, #1a1c23 60%, #222820);
+  box-shadow: 0 14px 35px #0004;
+}
+body[data-theme='dark'] .hero p {
+  color: #bfc1c9;
+}
+body[data-theme='dark'] .stats .stat {
+  border-color: #30333e;
+  background: #1a1c23;
+  box-shadow: 0 8px 22px #0002;
+}
+body[data-theme='dark'] .stats .stat:nth-child(1) {
+  background: linear-gradient(145deg, #1d1d24, #30221f);
+}
+body[data-theme='dark'] .stats .stat:nth-child(2) {
+  background: linear-gradient(145deg, #1d2422, #20302a);
+}
+body[data-theme='dark'] .stats .stat:nth-child(3) {
+  background: linear-gradient(145deg, #201d27, #2b2435);
+}
+body[data-theme='dark'] .stats .stat:nth-child(4) {
+  background: linear-gradient(145deg, #242116, #332d1c);
+}
+body[data-theme='dark'] .stats .stat:nth-child(5) {
+  background: linear-gradient(145deg, #1c2326, #202e31);
+}
+body[data-theme='dark'] .statlabel {
+  color: #a3a8b5;
+}
+body[data-theme='dark'] .statnote {
+  color: #747987;
+}
+body[data-theme='dark'] .card {
+  background: #1a1c23;
+  border-color: #30333e;
+  box-shadow: 0 7px 18px #0003;
+}
+body[data-theme='dark'] .card:hover {
+  box-shadow: 0 14px 26px #0005;
+}
+body[data-theme='dark'] .poster {
+  background: #20232c;
+  border-color: #30333e;
+}
+body[data-theme='dark'] .posterplaceholder {
+  color: #fcd34d;
+  background: radial-gradient(ellipse, #57452b, #1c2024 74%);
+}
+body[data-theme='dark'] .heart {
+  background: #111216d9;
+  border-color: #ffffff35;
+  color: #fff;
+}
+body[data-theme='dark'] .panel,
+body[data-theme='dark'] .empty,
+body[data-theme='dark'] .activity {
+  background: #1a1c23;
+  border-color: #30333e;
+  color: #a3a8b5;
+  box-shadow: 0 7px 20px #0002;
+}
+body[data-theme='dark'] .empty h3,
+body[data-theme='dark'] .activitytitle {
+  color: #f8fafc;
+}
+body[data-theme='dark'] .activity {
+  box-shadow: none;
+}
+body[data-theme='dark'] .field {
+  background: #13151a;
+  border-color: #383c47;
+  color: #f8fafc;
+  box-shadow: inset 0 1px 2px #0004;
+}
+body[data-theme='dark'] .field::placeholder {
+  color: #747987;
+}
+body[data-theme='dark'] .field:focus {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 3px #fbbf2420;
+}
+body[data-theme='dark'] select option {
+  background: #1a1c23;
+  color: #f8fafc;
+}
+body[data-theme='dark'] .formfield label,
+body[data-theme='dark'] .formhint {
+  color: #a3a8b5;
+}
+body[data-theme='dark'] .hero-moods span {
+  background: #17191e;
+  border-color: #30333e;
+  color: #c9cbd2;
+}
+body[data-theme='dark'] .hero .actions .btn:not(.primary) {
+  background: #20232c !important;
+  color: #f8fafc !important;
+  border-color: #383c47 !important;
+}
+body[data-theme='dark'] .hero .actions .btn:not(.primary):hover {
+  background: #292d36 !important;
+  color: #fff !important;
+}
+body[data-theme='dark'] .movie-quote {
+  background: #24221c;
+  border-color: #66532d;
+  color: #ffe9a3;
+  box-shadow: 0 10px 28px #0004;
+}
+body[data-theme='dark'] .movie-quote-copy,
+body[data-theme='dark'] .movie-quote-copy > span:first-child,
+body[data-theme='dark'] #movieQuoteText {
+  color: #fff1c2 !important;
+}
+body[data-theme='dark'] .movie-quote-copy small,
+body[data-theme='dark'] #movieQuoteCredit {
+  color: #c9b991 !important;
+}
+body[data-theme='dark'] .movie-quote-mark {
+  color: #fbbf24;
+}
+body[data-theme='dark'] .modalback {
+  background: #08090dcc;
+}
+body[data-theme='dark'] .modal {
+  background: #191b21;
+  border-color: #383c47;
+  box-shadow: 0 30px 100px #000b;
+}
+body[data-theme='dark'] .modalhead,
+body[data-theme='dark'] .modalfoot {
+  border-color: #30333e;
+}
+body[data-theme='dark'] .tag,
+body[data-theme='dark'] .cast-bullet {
+  background: #26332e;
+  border-color: #3c5147;
+  color: #a7d0b5;
+}
+body[data-theme='dark'] .playlist,
+body[data-theme='dark'] .playlist-detail-film,
+body[data-theme='dark'] .playlist-add-film,
+body[data-theme='dark'] .calendar-session,
+body[data-theme='dark'] .genre-options,
+body[data-theme='dark'] .playlist-create-list,
+body[data-theme='dark'] .playlist-choice {
+  background: #191b21;
+  border-color: #30333e;
+  color: #f8fafc;
+}
+body[data-theme='dark'] .playlist:hover,
+body[data-theme='dark'] .playlist-add-film:hover {
+  background: #24262e;
+  border-color: #66532d;
+}
+body[data-theme='dark'] .playlist-detail-hero {
+  background:
+    radial-gradient(ellipse at 8% 15%, #354238, transparent 50%),
+    linear-gradient(120deg, #30251e, #202922) !important;
+  border-color: #3c443b;
+}
+body[data-theme='dark'] .playlist-detail-body {
+  background: #191b21;
+}
+body[data-theme='dark'] .playlist-detail-film-copy > b,
+body[data-theme='dark'] .playlist-add-film-copy b {
+  color: #f8fafc;
+}
+body[data-theme='dark'] .playlist-detail-film-copy > span,
+body[data-theme='dark'] .playlist-add-film-copy small {
+  color: #a3a8b5;
+}
+body[data-theme='dark'] .calendar-filters {
+  background: #191b21;
+  border-color: #30333e;
+}
+body[data-theme='dark'] .calendar-date {
+  background: #191b21;
+  border-color: #30333e;
+  color: #f8fafc;
+}
+body[data-theme='dark'] .calendar-date:hover {
+  background: #24262e;
+  border-color: #78926a;
+}
+body[data-theme='dark'] .calendar-date.has {
+  border-color: #80603b;
+}
+body[data-theme='dark'] .calendar-poster-initials {
+  background: linear-gradient(145deg, #493a24, #27352c);
+  color: #c2d7a5;
+}
+body[data-theme='dark'] .calendar-poster-more {
+  background: #30291c;
+  color: #fcd34d;
+}
+body[data-theme='dark'] .genre-option {
+  background: #191b21;
+  border-color: #30333e;
+  color: #c9cbd2;
+}
+body[data-theme='dark'] .genre-option:has(input:checked) {
+  background: #26332e;
+  border-color: #516b5d;
+  color: #a7d0b5;
+}
+body[data-theme='dark'] .mobile-menu-toggle,
+body[data-theme='dark'] .playlist-detail-close,
+body[data-theme='dark'] .playlist-view-toggle,
+body[data-theme='dark'] .movie-quote-next {
+  background: #20232c;
+  border-color: #383c47;
+  color: #f8fafc;
+}
+body[data-theme='dark'] .notice {
+  background: #382324;
+  border-color: #713e3e;
+  color: #ffc1b8;
+}
+body[data-theme='dark'] .clip-unavailable {
+  background: #20232c;
+  border-color: #383c47;
+  color: #c9cbd2;
+}
+body[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #111216;
+}
+body[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: #464a55;
+  border-color: #111216;
+}

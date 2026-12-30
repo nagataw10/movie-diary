@@ -1,0 +1,93 @@
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 14px;
+}
+.people-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 10px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.people-face {
+  width: 100%;
+  aspect-ratio: 1/1.1;
+  object-fit: cover;
+  border-radius: 13px;
+  background: var(--panel2);
+}
+.people-initial {
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  font-weight: bold;
+  color: var(--amber);
+  background: linear-gradient(145deg, #ffe4c8, #d9f1e5);
+}
+.people-card b {
+  display: block;
+  margin: 8px 2px 2px;
+}
+.people-card small,
+.person-note {
+  color: var(--muted);
+}
+.person-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0;
+}
+.person-role {
+  background: var(--panel2);
+  border-radius: 30px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.playlist-detail-film {
+  touch-action: pan-y;
+}
+.playlist-order-tools {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-right: 6px;
+}
+.playlist-order-tools button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px;
+  cursor: pointer;
+}
+.playlist-order-tools .playlist-drag {
+  touch-action: none;
+  cursor: grab;
+  font-size: 17px;
+}
+.playlist-detail-film.is-dragging {
+  opacity: 0.4;
+}
+.linked-person-film {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.linked-person-film img {
+  width: 42px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+@media (max-width: 650px) {
+  .people-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,148 @@
+.cast-person-copy {
+  min-width: 0;
+}
+.cast-face-chip {
+  object-fit: cover;
+}
+.cast-face-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--amber);
+  font-weight: 800;
+  background: var(--panel2);
+}
+.cast-person-copy small {
+  display: block;
+}
+.character-credit-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.film-quote-editor {
+  margin-top: 18px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+.film-quote-editor h3 {
+  margin: 0;
+}
+.film-quote-editor blockquote,
+.favorite-film-quote blockquote {
+  margin: 9px 0 4px;
+  font:
+    500 18px/1.5 Georgia,
+    serif;
+}
+.favorite-film-quote {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--panel2);
+}
+.favorite-film-quote p {
+  margin: 0;
+  color: var(--muted);
+}
+.character-photo-preview {
+  width: 120px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--panel2);
+  color: var(--muted);
+}
+.character-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.character-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.character-profile > img,
+.character-profile > .people-face {
+  width: 128px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 18px;
+  flex: none;
+}
+.character-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.character-mini-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.character-mini-card img,
+.character-mini-card > .people-initial {
+  width: 48px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex: none;
+}
+.character-mini-card b,
+.character-mini-card small {
+  display: block;
+}
+.character-mini-card small {
+  margin-top: 3px;
+  color: var(--muted);
+}
+.film-person-gallery {
+  margin: 18px 0;
+}
+.person-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+}
+.person-gallery-grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 13px;
+  background: var(--panel2);
+}
+@media (max-width: 650px) {
+  .character-profile {
+    align-items: flex-start;
+  }
+  .character-profile > img,
+  .character-profile > .people-face {
+    width: 95px;
+    height: 122px;
+  }
+  .character-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .film-quote-editor {
+    padding: 13px;
+  }
+}

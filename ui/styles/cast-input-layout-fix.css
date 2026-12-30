@@ -1,0 +1,75 @@
+/* Tujuan gaya: Mencegah kolom pemeran saling bertumpuk. */
+.film-studio-cast-row {
+  grid-template-columns:
+    26px 42px minmax(145px, 1fr) minmax(175px, 1.2fr) minmax(118px, 0.8fr)
+    auto !important;
+  column-gap: 8px !important;
+  align-items: center !important;
+}
+.film-studio-cast-row > .cast-order {
+  grid-column: 1;
+  grid-row: 1;
+}
+.film-studio-cast-row > .cast-row-avatar {
+  grid-column: 2;
+  grid-row: 1;
+}
+.film-studio-cast-row > [data-actor] {
+  grid-column: 3;
+  grid-row: 1;
+}
+.film-studio-cast-row > [data-character] {
+  grid-column: 4;
+  grid-row: 1;
+  min-width: 175px;
+}
+.film-studio-cast-row > [data-billing-role] {
+  grid-column: 5;
+  grid-row: 1;
+  min-width: 118px;
+}
+.film-studio-cast-row .cast-row-tools {
+  grid-column: 6;
+  grid-row: 1;
+  white-space: nowrap;
+}
+.film-studio-cast-row .field {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .film-studio-cast-row {
+    grid-template-columns: 25px 36px minmax(0, 1fr) 42px !important;
+    grid-template-rows: auto auto;
+    gap: 7px !important;
+    padding: 10px 9px 58px !important;
+  }
+  .film-studio-cast-row > .cast-order {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .film-studio-cast-row > .cast-row-avatar {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .film-studio-cast-row > [data-actor] {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .film-studio-cast-row > [data-character] {
+    grid-column: 3;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .film-studio-cast-row > [data-billing-role] {
+    grid-column: 4;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .film-studio-cast-row .cast-row-tools {
+    grid-column: 4;
+    grid-row: 1;
+    flex-direction: column;
+    align-self: center;
+  }
+}

@@ -1,0 +1,95 @@
+/* Tujuan gaya: Mengatur gambar konfirmasi dan posisi panah dropdown TMDB. */
+/* Keep TMDB controls inside the actual modal width, including narrow split layouts. */
+.tmdb-studio-search {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+.tmdb-studio-search.tmdb-panel .tmdb-controls {
+  display: grid;
+  grid-template-columns: minmax(86px, 115px) minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.tmdb-studio-search.tmdb-panel .tmdb-controls .field {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.tmdb-studio-search .tmdb-results {
+  min-width: 0;
+}
+.tmdb-studio-search .tmdb-result span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@container (max-width:360px) {
+  .tmdb-studio-search.tmdb-panel .tmdb-controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .tmdb-studio-search .tmdb-controls input {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+}
+.md-dialog-art-holder {
+  display: flex;
+  justify-content: center;
+  margin: 24px auto 0;
+}
+.md-dialog-art {
+  display: grid;
+  place-items: center;
+  object-fit: cover;
+  box-shadow: 0 5px 16px #24180f25;
+  background: linear-gradient(145deg, #785034, #251a16);
+  color: #fff1dc;
+  font-weight: 800;
+}
+.md-dialog-art--film {
+  width: 76px;
+  height: 108px;
+  border-radius: 10px;
+  font-size: 25px;
+}
+.md-dialog-art--person {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  font-size: 28px;
+}
+.md-dialog-art-holder + .swal2-title {
+  padding-top: 12px;
+}
+@media (max-width: 480px) {
+  .md-dialog-art-holder {
+    margin-top: 14px;
+  }
+  .md-dialog-art--film {
+    width: 60px;
+    height: 86px;
+  }
+  .md-dialog-art--person {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Give the native select a centered, inset chevron in the TMDB search control. */
+.tmdb-studio-search.tmdb-panel .tmdb-controls select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  padding-left: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23766b60' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+  cursor: pointer;
+}
+body[data-theme='dark'] .tmdb-studio-search.tmdb-panel .tmdb-controls select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23d4c6b5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}

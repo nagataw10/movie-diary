@@ -1,0 +1,67 @@
+/* Tujuan gaya: Menyusun kartu pemeran dalam daftar horizontal. */
+.movie-detail-main > .movie-detail-subsection:has(.movie-detail-cast) {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.movie-detail-cast {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 10px;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 12px;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #d8c8ad transparent;
+}
+.movie-detail-cast {
+  scrollbar-width: none;
+}
+.movie-detail-cast::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.movie-detail-cast .cast-bullet {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 228px;
+  min-width: 228px;
+  min-height: 76px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  scroll-snap-align: start;
+  white-space: normal;
+  line-height: 1.35;
+}
+.movie-detail-cast .cast-bullet:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #e06d3b;
+}
+.movie-detail-cast .cast-bullet small {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+}
+@media (max-width: 680px) {
+  .movie-detail-cast .cast-bullet {
+    flex-basis: 210px;
+    min-width: 210px;
+    min-height: 72px;
+  }
+  .movie-detail-cast {
+    gap: 8px;
+  }
+}

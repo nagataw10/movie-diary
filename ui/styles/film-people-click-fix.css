@@ -1,0 +1,10 @@
+.people-page,
+.people-grid,
+.people-card {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+.people-card {
+  isolation: isolate;
+}

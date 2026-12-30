@@ -1,0 +1,21 @@
+/* Tujuan gaya: Menjaga teks tombol tetap terbaca pada latar terang. */
+.hero .actions .btn:not(.primary) {
+  background: #fffdf9 !important;
+  color: #3a312a !important;
+  border-color: #e5d9c3 !important;
+  box-shadow: 0 6px 16px #6c52321a;
+}
+.hero .actions .btn:not(.primary):hover {
+  background: #f2e9d8 !important;
+  color: #2a241f !important;
+  border-color: #d6c2a4 !important;
+}
+.movie-quote-copy,
+.movie-quote-copy > span:first-child,
+#movieQuoteText {
+  color: #5a4a18 !important;
+}
+.movie-quote-copy small,
+#movieQuoteCredit {
+  color: #74685b !important;
+}

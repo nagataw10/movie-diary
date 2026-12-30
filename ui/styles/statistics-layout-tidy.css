@@ -1,0 +1,63 @@
+/* Tujuan gaya: Mengatur jarak dan susunan kartu statistik. */
+/* responsive statistics spacing */
+.stats:has(> .stat:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  margin: 22px 0 28px;
+}
+.stats:has(> .stat:nth-child(3):last-child) > .stat {
+  min-width: 0;
+}
+.twocol:has(> .section:nth-child(3)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+  margin-top: 24px;
+}
+.twocol:has(> .section:nth-child(3)) > .section {
+  min-width: 0;
+  margin-top: 0;
+}
+.twocol:has(> .section:nth-child(3)) .panel {
+  min-width: 0;
+  min-height: 100%;
+  overflow: hidden;
+}
+.twocol:has(> .section:nth-child(3)) .genreline {
+  grid-template-columns: minmax(54px, auto) minmax(30px, 1fr) 20px;
+  gap: 8px;
+}
+@media (max-width: 1100px) {
+  .twocol:has(> .section:nth-child(3)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .twocol:has(> .section:nth-child(3)) > .section:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 760px) {
+  .stats:has(> .stat:nth-child(3):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin: 16px 0 22px;
+  }
+  .twocol:has(> .section:nth-child(3)) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .twocol:has(> .section:nth-child(3)) > .section:last-child {
+    grid-column: auto;
+  }
+  .twocol:has(> .section:nth-child(3)) .panel {
+    min-height: 0;
+  }
+}
+@media (max-width: 380px) {
+  .stats:has(> .stat:nth-child(3):last-child) > .stat {
+    padding: 10px;
+  }
+  .stats:has(> .stat:nth-child(3):last-child) .statvalue {
+    font-size: 19px;
+  }
+}

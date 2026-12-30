@@ -1,0 +1,56 @@
+.genre-options,
+.playlist-create-list,
+.playlist-choice {
+  background: #fffdf9;
+  border-color: #e5d9c3;
+}
+.genre-option {
+  background: #fffdf9;
+  border-color: #e5d9c3;
+  color: #74685b;
+}
+.genre-option:has(input:checked) {
+  background: #e9f1e4;
+  border-color: #9ab89a;
+  color: #2a7b76;
+}
+.playlist-detail-close,
+.playlist-fan-ghost,
+.playlist-view-toggle,
+.movie-quote-next,
+.mobile-menu-toggle {
+  background: #fffdf9;
+  border-color: #e5d9c3;
+  color: #74685b;
+}
+.mobile-menu-backdrop {
+  background: #3e352d66;
+}
+.sidebar {
+  background: transparent;
+}
+.playlist-detail-empty {
+  background: #f8f3e9;
+  border-color: #e5d9c3;
+  color: #74685b;
+}
+.notice {
+  background: #fbe9e6;
+  border-color: #edc3b8;
+  color: #8f4636;
+}
+.clip-unavailable {
+  background: #f2e9d8;
+  border-color: #e5d9c3;
+  color: #74685b;
+}
+.playlist-fan-ghost {
+  border-color: #e5d9c3;
+}
+.calendar-weekday {
+  color: #9b8e80 !important;
+}
+.tag {
+  background: #e9f1e4;
+  color: #2a7b76;
+}

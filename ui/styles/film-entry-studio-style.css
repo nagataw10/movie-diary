@@ -1,0 +1,111 @@
+/* Tujuan gaya: Mengatur pilihan metode pengisian film. */
+.film-entry-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.film-entry-caption {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--muted);
+}
+.film-entry-choices {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel2);
+}
+.film-entry-choices button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 13px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+.film-entry-choices button.selected {
+  background: #d96537;
+  color: #fff;
+  box-shadow: 0 2px 7px #b84e2833;
+}
+.tmdb-studio-search {
+  margin: 13px 0 0;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel2);
+}
+.tmdb-studio-search[hidden] {
+  display: none !important;
+}
+.tmdb-search-heading {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+}
+.tmdb-studio-search .tmdb-controls {
+  margin-top: 8px;
+}
+.tmdb-studio-search .tmdb-results {
+  max-height: 190px;
+  overflow: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.film-studio-fields .tmdb-studio-search .tmdb-controls .field {
+  width: auto;
+}
+.film-studio-fields .tmdb-studio-search .tmdb-controls input {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+.film-studio-fields .tmdb-studio-search .tmdb-controls select {
+  flex: 0 0 auto;
+}
+.tmdb-studio-search .tmdb-result {
+  min-width: 0;
+  cursor: pointer;
+  line-height: 1.35;
+}
+.tmdb-studio-search .tmdb-result:hover {
+  border-color: var(--amber);
+}
+body[data-theme='dark'] .film-studio-top {
+  background: linear-gradient(115deg, #29221c, var(--panel) 70%);
+}
+@media (max-width: 650px) {
+  .film-entry-mode {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .film-entry-choices {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .film-entry-choices button {
+    flex: 1;
+    padding: 9px 6px;
+  }
+  .tmdb-studio-search {
+    padding: 11px;
+  }
+  .tmdb-studio-search .tmdb-controls {
+    gap: 6px;
+  }
+  .tmdb-studio-search .tmdb-controls input {
+    min-width: 110px;
+  }
+  .tmdb-studio-search .tmdb-results {
+    grid-template-columns: 1fr;
+    max-height: 155px;
+  }
+}

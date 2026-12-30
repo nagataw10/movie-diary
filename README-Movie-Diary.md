@@ -39,3 +39,16 @@ TMDB attribution appears in the About & Credits footer. TMDB offers the API for 
 - Save favorite clip links per film; YouTube and direct video file URLs show an in-page player.
 - Browse search results, history, calendar, and statistics.
 - Export and import your diary as JSON.
+
+## Project structure and formatting
+
+- `index.html` contains the page shell and ordered feature includes.
+- `ui/scripts/` contains the extracted browser features.
+- `ui/styles/` contains the corresponding styles and theme rules.
+- Root-level feature files contain newer standalone modules.
+- `api/` contains Vercel functions and `lib/` contains shared server code.
+- `tests/` contains automated checks.
+
+The browser scripts are classic scripts and some features wrap earlier functions. Preserve their order in `index.html` when moving them. The styles also rely on cascade order.
+
+Run `npm run format` to format source files, `npm run format:check` to check formatting, and `npm test` for unit tests. Run `npm run test:browser` for the desktop and mobile smoke test. Set `CHROME_PATH` if Chrome or Edge is installed outside the default Windows paths.

@@ -1,0 +1,198 @@
+.film-studio-fields {
+  display: block;
+  padding: 0;
+}
+.film-studio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 15px 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.film-studio-tab {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 8px 13px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.film-studio-tab.active {
+  background: #f9e8dc;
+  border-color: #ecc6ae;
+  color: #b94e2d;
+}
+.film-studio-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 14px;
+  padding: 21px 24px;
+  min-height: 260px;
+}
+.film-studio-panel[hidden],
+.formfield[hidden],
+.series-recap-mode[hidden],
+.episode-recap-list[hidden] {
+  display: none !important;
+}
+.film-studio-panel > .formfield {
+  min-width: 0;
+}
+.film-studio-panel > .formfield.full {
+  grid-column: 1/-1;
+}
+.film-studio-panel > .formfield .field {
+  width: 100%;
+}
+.film-studio-panel[data-panel='cast'] {
+  grid-template-columns: 1fr;
+}
+.film-studio-panel[data-panel='journal'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.film-studio-panel[data-panel='journal'] > .formfield.full {
+  grid-column: 1/-1;
+}
+.film-studio-top {
+  padding-bottom: 0;
+}
+.film-studio-top-copy {
+  padding: 20px 24px 14px;
+}
+.film-studio-top {
+  display: block;
+  padding: 0;
+}
+.film-studio-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.film-studio-tabs {
+  margin-top: 13px;
+}
+.film-studio-form .modalfoot {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  background: var(--panel);
+  box-shadow: 0 -8px 18px #0000000a;
+}
+.episode-recap-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 4px 0 10px;
+}
+.episode-recap-card {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 34px;
+  gap: 10px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+.episode-recap-card textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.episode-recap-remove {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 9px;
+  padding: 7px;
+}
+.series-recap-mode {
+  grid-column: 1/-1;
+  padding: 13px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+}
+.series-recap-mode label {
+  font-size: 12px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 8px;
+}
+.series-recap-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.series-recap-choice button {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--panel);
+  padding: 8px 12px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.series-recap-choice button.active {
+  background: #f9e8dc;
+  border-color: #ecc6ae;
+  color: #b94e2d;
+}
+.episode-recap-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 3px 0 10px;
+}
+@media (max-width: 700px) {
+  .film-studio-tabs {
+    padding: 11px 13px 0;
+    gap: 5px;
+  }
+  .film-studio-tab {
+    font-size: 10px;
+    padding: 8px 10px;
+  }
+  .film-studio-panel,
+  .film-studio-panel[data-panel='journal'] {
+    grid-template-columns: 1fr 1fr;
+    padding: 15px 14px;
+    gap: 11px;
+  }
+  .film-studio-panel > .formfield.full,
+  .film-studio-panel[data-panel='journal'] > .formfield.full {
+    grid-column: 1/-1;
+  }
+  .film-studio-panel[data-panel='cast'] {
+    grid-template-columns: 1fr;
+  }
+  .film-studio-top-copy {
+    padding: 14px 16px 10px;
+  }
+  .episode-recap-card {
+    grid-template-columns: 1fr 32px;
+    gap: 7px;
+    padding: 10px;
+  }
+  .episode-recap-card .episode-recap-number {
+    grid-column: 1;
+  }
+  .episode-recap-card textarea {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .episode-recap-remove {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .series-recap-mode {
+    padding: 11px;
+  }
+  .film-studio-form .modalfoot {
+    padding: 11px 14px;
+  }
+}

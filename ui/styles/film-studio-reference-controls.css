@@ -1,0 +1,490 @@
+/* Tujuan gaya: Gaya kontrol formulir sesuai desain studio film. */
+.film-studio-modal {
+  width: min(1180px, 97vw) !important;
+  max-height: 96dvh !important;
+  border-radius: 28px !important;
+  background: #fffdf9 !important;
+}
+.film-studio-layout {
+  grid-template-columns: minmax(285px, 34%) minmax(0, 1fr) !important;
+}
+.film-studio-aside {
+  padding: 24px 25px;
+  background: linear-gradient(160deg, #faf6ee, #f8efdf 65%, #eaf0e5) !important;
+}
+.film-studio-preview {
+  width: min(100%, 256px);
+  border-radius: 19px;
+}
+.film-studio-quick {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+.film-studio-poster-field {
+  display: block !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin-top: 2px;
+}
+.film-studio-poster-field > label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  color: #49392d !important;
+}
+.film-studio-poster-field > div {
+  display: flex !important;
+  gap: 6px !important;
+  align-items: center;
+}
+.film-studio-poster-field input {
+  padding: 9px 11px !important;
+  background: #fffdf9 !important;
+  border: 1px solid #e7d6be !important;
+  border-radius: 12px !important;
+  font-size: 11px !important;
+}
+.film-studio-poster-field .btn {
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: #fffdf9;
+  color: #735b43;
+  border-color: #e7d6be;
+}
+.film-studio-poster-search {
+  width: 100%;
+  margin-top: 7px;
+  padding: 9px !important;
+  border-radius: 12px !important;
+  color: #2a7b76 !important;
+}
+.film-studio-backdrop-row {
+  margin-top: 4px;
+  color: #2a7b76 !important;
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+}
+.film-studio-backdrop-input {
+  margin-top: 7px;
+}
+.film-studio-status-area {
+  margin-top: 5px;
+  padding-top: 16px;
+  border-top: 1px solid #e5d9c3;
+}
+.film-studio-status-area > strong {
+  font-size: 11px;
+  color: #49392d;
+}
+.film-studio-status-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 9px;
+}
+.film-studio-status-button,
+.film-studio-toggle {
+  min-height: 37px;
+  border: 1px solid #e7d6be;
+  border-radius: 13px;
+  background: #fffdf9;
+  color: #786857;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.16s;
+  box-shadow: 0 2px 5px #73583409;
+}
+.film-studio-status-button:hover,
+.film-studio-toggle:hover {
+  border-color: #e7a580;
+  transform: translateY(-1px);
+}
+.film-studio-status-button.active {
+  background: #fbe4d7;
+  color: #d65e31;
+  border-color: #ef7444;
+  box-shadow: 0 3px 9px #e36f3d19;
+}
+.film-studio-toggle-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 8px;
+}
+.film-studio-toggle.active {
+  background: #fff0dd;
+  border-color: #efc67d;
+  color: #a1641a;
+}
+.film-studio-source-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.film-studio-panel[data-panel='info'] {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.film-studio-panel[data-panel='info'] > .formfield {
+  grid-column: span 6;
+}
+.film-studio-panel[data-panel='info'] > .formfield.full {
+  grid-column: 1/-1;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='title']) {
+  grid-column: span 8;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='year']) {
+  grid-column: span 4;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='type']) {
+  grid-column: span 8;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='runtime']) {
+  grid-column: span 4;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='director']) {
+  grid-column: span 6;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='musicDirector']) {
+  grid-column: span 6;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='genres']) {
+  grid-column: 1/-1;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='synopsis']) {
+  grid-column: 1/-1;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='infoUrl']) {
+  grid-column: 1/-1;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='releaseDate']),
+.film-studio-panel[data-panel='info'] > .formfield:has([name='seriesStatus']),
+.film-studio-panel[data-panel='info'] > .formfield:has([name='currentEpisode']),
+.film-studio-panel[data-panel='info'] > .formfield:has([name='nextEpisodeDate1']) {
+  grid-column: span 6;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='seriesStatus']) {
+  grid-column: span 6;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='nextEpisodeDate1']) {
+  grid-column: 1/-1;
+}
+.film-studio-panel[data-panel='info'] .formfield:has([name='title']) {
+  position: relative;
+}
+.film-studio-panel[data-panel='info'] .formfield:has([name='title']) > button {
+  position: absolute;
+  right: 10px;
+  top: 27px;
+  margin: 0 !important;
+  align-self: auto !important;
+  border: 0;
+  background: transparent;
+  color: #2a7b76;
+  font-size: 10px;
+}
+.film-studio-panel[data-panel='info'] .formfield:has([name='title']) input {
+  padding-right: 120px !important;
+}
+.film-studio-panel[data-panel='info'] > .formfield:has([name='type']) select {
+  max-width: 100%;
+}
+.film-studio-panel[data-panel='info'] .genre-combo > summary {
+  min-height: 42px;
+  border-radius: 13px;
+}
+.film-studio-panel[data-panel='cast'] {
+  grid-template-columns: 1fr;
+}
+.film-studio-panel[data-panel='cast'] > .formfield {
+  background: #fbf7ef;
+  border: 1px solid #eadbc7;
+  border-radius: 17px;
+  padding: 15px !important;
+}
+.film-studio-panel[data-panel='journal'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.film-studio-panel[data-panel='journal'] > .formfield:has([name='rating']) {
+  grid-column: 1/-1;
+  background: #fbf7ef;
+  border-color: #eadbc7;
+  padding: 18px;
+}
+.film-studio-panel[data-panel='journal'] > .formfield:has([name='rating']) > label {
+  font:
+    700 16px Fredoka,
+    system-ui,
+    sans-serif;
+  color: #302820;
+}
+.film-studio-rating-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #86735f;
+}
+.film-studio-rating-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.film-studio-breakdown {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eadbc7;
+}
+.film-studio-breakdown summary {
+  font-size: 11px;
+  color: #2a7b76;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.film-studio-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.film-studio-breakdown-grid label {
+  font-size: 10px;
+  color: #806d59;
+}
+.film-studio-breakdown-grid input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #eadbc7;
+  border-radius: 10px;
+  background: #fffdf9;
+  color: #302820;
+}
+.film-studio-cast-row {
+  position: relative;
+  grid-template-columns:
+    42px minmax(130px, 1.1fr) minmax(120px, 1fr) minmax(130px, 1fr)
+    minmax(120px, 1fr) auto !important;
+  padding: 12px 11px 43px !important;
+  background: #fffdf9 !important;
+  border: 1px solid #eadbc7 !important;
+  border-radius: 17px !important;
+}
+.film-studio-cast-row .cast-row-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffe899;
+  color: #764a2c;
+  font:
+    700 13px Fredoka,
+    system-ui,
+    sans-serif;
+  overflow: hidden;
+}
+.film-studio-cast-row .cast-row-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.film-studio-cast-row [data-face-url] {
+  position: absolute;
+  left: 64px;
+  right: 160px;
+  bottom: 8px;
+  width: auto !important;
+}
+.film-studio-cast-row .cast-photo-label {
+  position: absolute;
+  left: 11px;
+  bottom: 18px;
+  font-size: 10px;
+  color: #8c7861;
+}
+.film-studio-cast-row .cast-row-tools {
+  display: flex;
+  gap: 5px;
+}
+.film-studio-cast-row .cast-row-tools .btn {
+  padding: 6px 8px;
+}
+.film-studio-next {
+  margin-right: auto;
+  border: 0;
+  background: transparent;
+  color: #2a7b76;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.film-studio-form .modalfoot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+@media (max-width: 700px) {
+  .film-studio-layout {
+    grid-template-columns: 1fr !important;
+  }
+  .film-studio-aside {
+    grid-template-columns: 106px minmax(0, 1fr);
+    padding: 12px 14px;
+    gap: 8px 12px;
+  }
+  .film-studio-aside-title {
+    grid-column: 1/-1;
+  }
+  .film-studio-preview {
+    width: 106px;
+    grid-row: span 2;
+  }
+  .film-studio-poster-field > div {
+    gap: 4px !important;
+  }
+  .film-studio-status-area {
+    padding-top: 10px;
+    margin-top: 3px;
+  }
+  .film-studio-status-buttons {
+    gap: 5px;
+    margin-top: 7px;
+  }
+  .film-studio-status-button,
+  .film-studio-toggle {
+    min-height: 32px;
+    font-size: 10px;
+    padding: 5px;
+  }
+  .film-studio-toggle-row {
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .film-studio-panel[data-panel='info'] > .formfield,
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='title']),
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='year']),
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='type']),
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='runtime']),
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='director']),
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='musicDirector']),
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='releaseDate']),
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='seriesStatus']),
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='currentEpisode']) {
+    grid-column: span 6;
+  }
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='title']) {
+    grid-column: span 8;
+  }
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='year']) {
+    grid-column: span 4;
+  }
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='genres']),
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='synopsis']),
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='infoUrl']),
+  .film-studio-panel[data-panel='info'] > .formfield:has([name='nextEpisodeDate1']) {
+    grid-column: 1/-1;
+  }
+  .film-studio-breakdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .film-studio-cast-row {
+    grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr) auto !important;
+    padding: 10px 9px 55px !important;
+    gap: 5px !important;
+  }
+  .film-studio-cast-row .cast-row-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .film-studio-cast-row > [data-actor] {
+    grid-column: 2;
+  }
+  .film-studio-cast-row > [data-character] {
+    grid-column: 3;
+  }
+  .film-studio-cast-row > [data-face-url] {
+    left: 52px;
+    right: 10px;
+    bottom: 8px;
+  }
+  .film-studio-cast-row .cast-photo-label {
+    left: 10px;
+    bottom: 18px;
+  }
+  .film-studio-cast-row .cast-row-tools {
+    grid-column: 4;
+    grid-row: 1;
+    flex-direction: column;
+  }
+  .film-studio-next {
+    font-size: 10px;
+    padding: 6px 0;
+  }
+}
+body[data-theme='dark'] .film-studio-modal {
+  background: #191b21 !important;
+  border-color: #383c47 !important;
+}
+body[data-theme='dark'] .film-studio-aside {
+  background: linear-gradient(160deg, #28231e, #20232c 72%) !important;
+  border-color: #383c47;
+}
+body[data-theme='dark'] .film-studio-poster-field > label,
+body[data-theme='dark'] .film-studio-status-area > strong {
+  color: #ead8be !important;
+}
+body[data-theme='dark'] .film-studio-poster-field input,
+body[data-theme='dark'] .film-studio-status-button,
+body[data-theme='dark'] .film-studio-toggle {
+  background: #191b21;
+  color: #e9e1d6;
+  border-color: #45434a;
+}
+body[data-theme='dark'] .film-studio-status-button.active,
+body[data-theme='dark'] .film-studio-toggle.active {
+  background: #443027;
+  color: #ffc49f;
+  border-color: #d66e48;
+}
+body[data-theme='dark'] .film-studio-panel[data-panel='cast'] > .formfield,
+body[data-theme='dark'] .film-studio-panel[data-panel='journal'] > .formfield:has([name='rating']) {
+  background: #22242b;
+  border-color: #3a3c45;
+}
+body[data-theme='dark'] .film-studio-breakdown {
+  border-color: #41414a;
+}
+body[data-theme='dark'] .film-studio-breakdown-grid input {
+  background: #17191e;
+  border-color: #414550;
+  color: #f8fafc;
+}
+body[data-theme='dark'] .film-studio-cast-row {
+  background: #1e2027 !important;
+  border-color: #3a3c45 !important;
+}
+body[data-theme='dark'] .film-studio-cast-row .cast-row-avatar {
+  background: #54412e;
+  color: #ffdda7;
+}
+body[data-theme='dark'] .film-studio-poster-field .btn {
+  background: #22242b;
+  color: #ddd0c0;
+  border-color: #45434a;
+}

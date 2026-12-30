@@ -13,6 +13,7 @@ Movie Diary memakai **Vercel Private Blob** dan Vercel Functions. Guest Mode tet
    ```
 
    Simpan hasilnya di Vercel saja. Jangan commit atau bagikan nilainya. Mengganti secret akan mengakhiri semua sesi yang ada.
+
 4. Redeploy setelah menghubungkan Blob dan menyimpan variable. Vercel menyediakan kredensial Blob untuk Functions pada project yang terhubung. Untuk pengembangan lokal, gunakan `vercel dev` dan kredensial Blob yang diizinkan untuk project di environment lokal yang diabaikan Git.
 
 ## Menggunakan akun

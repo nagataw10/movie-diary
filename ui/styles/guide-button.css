@@ -1,0 +1,26 @@
+.howto-btn {
+  background: #fffdf9 !important;
+  color: #3a312a !important;
+  border-color: #e5d9c3 !important;
+}
+@media (max-width: 760px) {
+  .howto-btn {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+  .theme-toggle {
+    min-width: 72px;
+    padding: 8px 8px;
+    font-size: 10px;
+  }
+  .topactions {
+    gap: 5px;
+  }
+}
+body[data-theme='dark'] .howto-btn {
+  background: #20232c !important;
+  color: #f8fafc !important;
+  border-color: #383c47 !important;
+}

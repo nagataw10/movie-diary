@@ -32,7 +32,7 @@ window.refreshMovieSearchResults = function () {
         );
       })
       .filter(function (m) {
-        return page === 'watchlist' || filter === 'All films' || m.status === filter;
+        return filter === 'All films' || m.status === filter;
       })
       .filter(function (m) {
         return (

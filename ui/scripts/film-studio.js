@@ -26,7 +26,7 @@
     series.id = 'seriesProgressFields';
     series.className = 'formfield full';
     series.innerHTML =
-      '<div class=formgrid><div class=formfield><label>Series status</label><select class=field name=seriesStatus><option value=ongoing>Ongoing</option><option value=completed>Completed</option></select></div><div class=formfield id=currentEpisodeField><label>Currently on episode</label><input class=field name=currentEpisode type=number min=0 max=10000 placeholder="e.g. 5"></div><div class=formfield full id=nextEpisodeDatesField><label>Next episode release dates <span class=optional-label>(optional, up to 2)</span></label><div class=formgrid><div class=formfield><input class=field name=nextEpisodeDate1 type=date aria-label="Next episode release date"></div><div class=formfield><input class=field name=nextEpisodeDate2 type=date aria-label="Following episode release date"></div></div><span class=formhint>Enter one or two upcoming episode dates.</span></div></div>';
+      '<div class=formgrid><div class=formfield><label>Series status</label><select class=field name=seriesStatus><option value=ongoing>Ongoing</option><option value=completed>Completed</option></select></div><div class=formfield id=currentEpisodeField><label data-current-episode-label>Currently on episode</label><input class=field name=currentEpisode type=number min=1 max=10000 placeholder="e.g. 5"><span class=formhint data-current-episode-hint>Required while watching or when you drop a series.</span></div><div class=formfield full id=nextEpisodeDatesField><label>Next episode release dates <span class=optional-label>(optional, up to 2)</span></label><div class=formgrid><div class=formfield><input class=field name=nextEpisodeDate1 type=date aria-label="Next episode release date"></div><div class=formfield><input class=field name=nextEpisodeDate2 type=date aria-label="Following episode release date"></div></div><span class=formhint>Enter one or two upcoming episode dates.</span></div></div>';
     release.after(series);
     if (current) {
       f.elements.releaseDate.value = current.releaseDate || '';
@@ -41,12 +41,22 @@
       var isSeries = type.value === 'series';
       series.hidden = !isSeries;
       var ongoing = f.elements.seriesStatus.value === 'ongoing';
-      f.querySelector('#currentEpisodeField').hidden = !isSeries || !ongoing;
+      var needsEpisode = ['Currently Watching', 'Dropped'].includes(status.value),
+        episodeField = f.elements.currentEpisode,
+        episodeRow = f.querySelector('#currentEpisodeField'),
+        label = episodeRow.querySelector('[data-current-episode-label]'),
+        total = Number(f.elements.episodeCount.value) || 0;
+      episodeRow.hidden = !isSeries || (!ongoing && !needsEpisode);
+      episodeField.required = isSeries && needsEpisode;
+      episodeField.max = total || 10000;
+      label.textContent = status.value === 'Dropped' ? 'Stopped at episode' : 'Currently on episode';
+      episodeField.placeholder = total ? '1–' + total : 'e.g. 5';
       f.querySelector('#nextEpisodeDatesField').hidden = !isSeries || !ongoing;
     }
     status.addEventListener('change', refresh);
     type.addEventListener('change', refresh);
     f.elements.seriesStatus.addEventListener('change', refresh);
+    f.elements.episodeCount.addEventListener('input', refresh);
     refresh();
     syncFilmTypeFields();
   };
@@ -69,9 +79,16 @@
     });
     if (m) {
       m.releaseDate = m.status === 'Upcoming' ? releaseDate : '';
-      m.seriesStatus = m.type === 'series' ? seriesStatus : '';
-      m.currentEpisode = m.type === 'series' && seriesStatus === 'ongoing' ? currentEpisode : 0;
-      m.nextEpisodeDates = m.type === 'series' && seriesStatus === 'ongoing' ? nextDates : [];
+      m.seriesStatus = m.type === 'series' ? (m.status === 'Watched' ? 'completed' : seriesStatus) : '';
+      var needsEpisode = ['Currently Watching', 'Dropped'].includes(m.status);
+      if (m.type === 'series' && (m.seriesStatus === 'completed' || m.status === 'Watched') && !needsEpisode) {
+        m.episodesWatched = Number(m.episodeCount) || 0;
+        m.currentEpisode = Number(m.episodeCount) || 0;
+      } else {
+        m.currentEpisode = m.type === 'series' && (seriesStatus === 'ongoing' || needsEpisode) ? currentEpisode : 0;
+        if (needsEpisode) m.episodesWatched = currentEpisode;
+      }
+      m.nextEpisodeDates = m.type === 'series' && m.seriesStatus === 'ongoing' ? nextDates : [];
       save();
       render();
     }
@@ -153,11 +170,19 @@
             '</div>'
           : '';
     if (m.type === 'series') {
-      if (m.seriesStatus === 'ongoing') {
+      var episodeTotal = Number(m.episodeCount) || 0,
+        episodeProgress =
+          m.seriesStatus === 'completed' && !['Currently Watching', 'Dropped'].includes(m.status)
+            ? episodeTotal
+            : Number(m.currentEpisode) || Number(m.episodesWatched) || 0;
+      if (m.seriesStatus === 'ongoing' || ['Currently Watching', 'Dropped'].includes(m.status)) {
+        var progressLabel = m.status === 'Dropped' ? 'Stopped at episode ' : 'Currently on episode ';
         schedule +=
-          '<div class=movie-detail-schedule>📺 <b>Ongoing</b> · Currently on episode ' +
-          (Number(m.currentEpisode) || 0) +
-          (m.episodeCount ? ' of ' + m.episodeCount : '') +
+          '<div class=movie-detail-schedule>📺 <b>' +
+          (m.status === 'Dropped' ? 'Dropped' : 'Series progress') +
+          '</b> · ' + progressLabel +
+          episodeProgress +
+          (episodeTotal ? ' of ' + episodeTotal + ' (' + episodeProgress + '/' + episodeTotal + ')' : '') +
           '</div>';
         if ((m.nextEpisodeDates || []).length)
           schedule +=
@@ -175,7 +200,7 @@
       } else if (m.seriesStatus === 'completed')
         schedule +=
           '<div class=movie-detail-schedule>✓ <b>Series completed</b>' +
-          (m.episodeCount ? ' · ' + m.episodeCount + ' episodes' : '') +
+          (episodeTotal ? ' · ' + episodeTotal + '/' + episodeTotal + ' episodes' : '') +
           '</div>';
     }
     var heroStyle = m.poster

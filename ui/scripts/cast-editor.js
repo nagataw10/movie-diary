@@ -223,7 +223,14 @@
         movie.recapMode = 'episodes';
         movie.recapOverall = overall;
         movie.recap = '';
-        movie.episodeRecaps = episodeData;
+        // Preserve detail fields added from the series detail page when the film form is edited.
+        var priorRecaps = movie.episodeRecaps || [];
+        movie.episodeRecaps = episodeData.map(function (recap) {
+          var prior = priorRecaps.find(function (item) {
+            return Number(item.episode) === Number(recap.episode);
+          });
+          return Object.assign({}, prior || {}, recap);
+        });
       } else {
         movie.recapMode = 'overall';
         movie.recapOverall = movie.recap || overall;
